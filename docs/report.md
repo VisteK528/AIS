@@ -545,30 +545,6 @@ Widoki obsługi pacjenta i obsługi klinicznej pokazują przepływy między usł
 
 ![Diagram kontenerów SOZ - przegląd](objects/02-kontenery-przeglad.svg)
 
-| Kontener                      | Odpowiedzialność                                                                     | Klasa usług       |
-| ----------------------------- | ------------------------------------------------------------------------------------ | ----------------- |
-| Portal pacjenta               | Wizyty, teleporady, dokumentacja, wyniki i płatności w przeglądarce                  | K2                |
-| Aplikacja mobilna             | Funkcje portalu pacjenta na telefonie                                                | K2                |
-| Panel lekarza                 | Dokumentacja, zlecenia, wyniki, obrazy i teleporady dla personelu medycznego         | K1                |
-| Panel administracji           | Rejestracja, grafiki, cenniki, konta i panele analityczne                            | K3                |
-| Wizyty                        | Grafiki, zasoby placówek, wolne terminy, rezerwacje, odwołania i przypomnienia       | K2                |
-| Telekonsultacje               | Bezpieczne połączenia wideo i czat, przesyłanie dokumentów                           | K2                |
-| Dokumentacja medyczna         | Jedna kartoteka pacjenta, wpisy z historią zmian i podpisem                          | K1                |
-| Zlecenia i wyniki             | Zlecenia badań, statusy, wyniki z korektami, wyniki krytyczne                        | K1                |
-| Rozliczenia                   | Cenniki, płatności, zwroty, paragony i świadczenia NFZ                               | K2 / K3           |
-| Powiadomienia                 | Przypomnienia, nowe zalecenia, informacje o wynikach, pilne alerty dla lekarzy       | K2                |
-| Integracja HL7 / FHIR         | Wymiana danych z systemami zewnętrznymi                                              | K1                |
-| Kolejka zdarzeń               | Asynchroniczna komunikacja usług bez utraty i duplikatów komunikatów                 | K1                |
-| Baza relacyjna                | Dane ustrukturyzowane, osobny schemat dla każdej usługi                              | wspólna           |
-| Magazyn obrazów i dokumentów  | Obrazy diagnostyczne (DICOM), skany i dokumenty PDF                                  | wspólna           |
-| Hurtownia analityczna         | Pseudonimizowane dane do paneli i raportów                                           | K3                |
-| Dziennik audytu               | Niemodyfikowalny zapis dostępu do danych pacjentów                                   | wspólna           |
-| Brama API                     | Jedno wejście do usług: routing, ochrona, limity                                     | wspólna           |
-| Tożsamość i dostęp            | Logowanie, MFA, role, zgody i upoważnienia                                           | wspólna           |
-| Monitorowanie i logi          | Metryki, rozproszone śledzenie, alerty i logi bez danych pacjentów                   | wspólna           |
-
-Na diagramie przeglądowym monitorowanie ma jedną relację z bramą API, która reprezentuje telemetrię wysyłaną przez wszystkie usługi.
-
 #### Obsługa pacjenta
 
 ![Diagram kontenerów SOZ - obsługa pacjenta](objects/02a-kontenery-pacjent.svg)
