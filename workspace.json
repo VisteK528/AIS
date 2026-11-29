@@ -3,7 +3,7 @@
   "description" : "Description",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-11-29T19:45:34Z",
+  "lastModifiedDate" : "2026-11-29T20:04:34Z",
   "model" : {
     "customElements" : [ {
       "description" : "kto, kiedy, jakie dane",
@@ -335,7 +335,7 @@
           "id" : "171",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.web.3b503722-c402-48ba-b1f6-d60d5c08763d"
+            "structurizr.dsl.identifier" : "prod.primary.web.25d9ec03-c68f-4515-aa5f-0e79a01863e7"
           },
           "relationships" : [ {
             "description" : "Wywołuje API",
@@ -358,7 +358,7 @@
           "id" : "172",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.web.68c4f353-6dcc-438f-84a2-f28c63f60ca6"
+            "structurizr.dsl.identifier" : "prod.primary.web.2f1cbf3e-1084-4c31-908f-f2bbf77bafa4"
           },
           "relationships" : [ {
             "description" : "Wywołuje API",
@@ -381,7 +381,7 @@
           "id" : "173",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.web.02b26586-3f83-489b-bf23-5432f5194adc"
+            "structurizr.dsl.identifier" : "prod.primary.web.11e27cc9-117a-4fef-9604-a99c4b957208"
           },
           "relationships" : [ {
             "description" : "Wywołuje API",
@@ -465,7 +465,7 @@
               "id" : "193",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.f126ca46-8982-4ffd-8e2d-c2cd300870bf"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.99ff25ef-9377-42d1-886e-6655b5c1d549"
               },
               "relationships" : [ {
                 "description" : "Zapisuje dane",
@@ -482,7 +482,7 @@
               "id" : "197",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.1bf10634-1b09-4a64-aec0-43455341f88c"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.5018d0aa-d6a1-4470-bca1-23dde20fe2bd"
               },
               "relationships" : [ {
                 "description" : "Rejestruje e-recepty i e-skierowania, synchronicznie",
@@ -517,7 +517,7 @@
               "id" : "202",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.f47e3d0e-2ed8-47eb-a745-a187d71f4021"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.ec7749f7-70d6-4db2-b383-54318d7a2f64"
               },
               "relationships" : [ {
                 "description" : "Publikuje zdarzenia",
@@ -546,7 +546,7 @@
               "id" : "205",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.a0e53ffd-5c44-414e-8afd-08e8a8c4ebe6"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.93aa082b-f54d-4a2c-9c2b-76a8799d16d9"
               },
               "relationships" : [ {
                 "description" : "Przekazuje sprawozdania NFZ",
@@ -575,7 +575,7 @@
               "id" : "210",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.fb3ed688-e7c9-4eff-8cd8-d272bc9075fc"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.f0260ba9-8e99-4892-af0e-062070868238"
               },
               "relationships" : [ {
                 "description" : "Wysyła pilne alerty",
@@ -839,7 +839,7 @@
           "id" : "228",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.dwNode.9e21f5d2-4e8b-4136-8635-c603a1c6062f"
+            "structurizr.dsl.identifier" : "prod.primary.dwNode.f701cd73-5538-4df4-bb8f-51e35c6894e2"
           },
           "tags" : "Container Instance"
         } ],
