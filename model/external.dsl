@@ -12,16 +12,16 @@ lis = softwareSystem "Laboratoria" "Systemy LIS: przyjmują zlecenia, odsyłają
         "Wymagania" "FR-INT-02, FR-ZLE-03"
     }
 }
-p1 = softwareSystem "Platforma P1" "Centrum e-Zdrowia: zdarzenia medyczne, e-recepty, e-skierowania." {
+p1 = softwareSystem "Platforma P1" "Centrum e-Zdrowia: e-recepty, e-skierowania, zdarzenia medyczne, EDM, CeR." {
     tags "Zewnętrzny"
     properties {
-        "Wymagania" "FR-INT-04, NFR-IOP-02"
+        "Wymagania" "FR-INT-04/07, FR-DOK-08, FR-WIZ-13/14, NFR-IOP-02"
     }
 }
-nfz = softwareSystem "NFZ" "Weryfikacja uprawnień (eWUŚ) i sprawozdawczość." {
+nfz = softwareSystem "NFZ" "Weryfikacja uprawnień (eWUŚ), listy oczekujących i sprawozdawczość." {
     tags "Zewnętrzny"
     properties {
-        "Wymagania" "FR-INT-05, FR-ROZ-05"
+        "Wymagania" "FR-INT-05, FR-ROZ-05, FR-WIZ-15"
     }
 }
 nationalNode = softwareSystem "Węzeł Krajowy" "Potwierdzanie tożsamości pacjentów (login.gov.pl)." {
@@ -39,7 +39,7 @@ paymentGateway = softwareSystem "Bramka płatności" "Płatności online i zwrot
 messaging = softwareSystem "Dostawcy SMS / e-mail" "Doręczają powiadomienia i przypomnienia." {
     tags "Zewnętrzny"
     properties {
-        "Wymagania" "FR-WIZ-02, FR-TEL-02, FR-ZLE-05/06"
+        "Wymagania" "FR-WIZ-02, FR-ZLE-05/06"
     }
 }
 externalFacilities = softwareSystem "Placówki spoza sieci" "Wymiana dokumentacji i skierowań (HL7 FHIR)." {

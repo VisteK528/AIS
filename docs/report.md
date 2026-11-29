@@ -8,14 +8,13 @@
     - [1.1.3. Administracja szpitali i przychodni](#113-administracja-szpitali-i-przychodni)
     - [1.1.4. Organy regulacyjne i instytucje nadzorujące](#114-organy-regulacyjne-i-instytucje-nadzorujące)
   - [1.2. Wymagania funkcjonalne (FR)](#12-wymagania-funkcjonalne-fr)
-    - [1.2.1. Wizyty (FR-WIZ)](#121-wizyty-fr-wiz)
-    - [1.2.2. Telekonsultacje (FR-TEL)](#122-telekonsultacje-fr-tel)
-    - [1.2.3. Dokumentacja medyczna (FR-DOK)](#123-dokumentacja-medyczna-fr-dok)
-    - [1.2.4. Zlecenia i wyniki (FR-ZLE)](#124-zlecenia-i-wyniki-fr-zle)
-    - [1.2.5. Integracje zewnętrzne (FR-INT)](#125-integracje-zewnętrzne-fr-int)
-    - [1.2.6. Rozliczenia (FR-ROZ)](#126-rozliczenia-fr-roz)
-    - [1.2.7. Analityka i raportowanie (FR-ANA)](#127-analityka-i-raportowanie-fr-ana)
-    - [1.2.8. Tożsamość, uprawnienia, zgody, audyt (FR-IAM)](#128-tożsamość-uprawnienia-zgody-audyt-fr-iam)
+    - [1.2.1. Wizyty i teleporady (FR-WIZ)](#121-wizyty-i-teleporady-fr-wiz)
+    - [1.2.2. Dokumentacja medyczna (FR-DOK)](#122-dokumentacja-medyczna-fr-dok)
+    - [1.2.3. Zlecenia i wyniki (FR-ZLE)](#123-zlecenia-i-wyniki-fr-zle)
+    - [1.2.4. Integracje zewnętrzne (FR-INT)](#124-integracje-zewnętrzne-fr-int)
+    - [1.2.5. Rozliczenia (FR-ROZ)](#125-rozliczenia-fr-roz)
+    - [1.2.6. Analityka i raportowanie (FR-ANA)](#126-analityka-i-raportowanie-fr-ana)
+    - [1.2.7. Tożsamość, uprawnienia, zgody, audyt (FR-IAM)](#127-tożsamość-uprawnienia-zgody-audyt-fr-iam)
   - [1.3. Wymagania niefunkcjonalne (NFR)](#13-wymagania-niefunkcjonalne-nfr)
     - [1.3.1. Dostępność (NFR-DOS)](#131-dostępność-nfr-dos)
     - [1.3.2. Wydajność i opóźnienia (NFR-WYD)](#132-wydajność-i-opóźnienia-nfr-wyd)
@@ -26,7 +25,7 @@
     - [1.3.7. Interoperacyjność (NFR-IOP)](#137-interoperacyjność-nfr-iop)
     - [1.3.8. Monitorowanie i utrzymanie (NFR-MON)](#138-monitorowanie-i-utrzymanie-nfr-mon)
     - [1.3.9. Użyteczność (NFR-UZY)](#139-użyteczność-nfr-uzy)
-  - [1.4. Szacowanie skali systemu (back of the envelope)](#14-szacowanie-skali-systemu-back-of-the-envelope)
+  - [1.4. Szacowanie skali systemu](#14-szacowanie-skali-systemu)
     - [1.4.1. Założenia](#141-założenia)
     - [1.4.2. Wolumen dzienny](#142-wolumen-dzienny)
     - [1.4.3. Ruch](#143-ruch)
@@ -54,14 +53,6 @@
 ## 1. Analiza wymagań systemu SOZ
 
 Rozdział zawiera analizę wymagań dla Systemu Opieki Zdrowotnej (SOZ), który obejmuje pięć szpitali i 20 przychodni. System ma łączyć pacjentów, personel medyczny i laboratoria diagnostyczne. Ma też obsługiwać telemedycynę, elektroniczną dokumentację medyczną (EDM), wymianę danych laboratoryjnych i panele analityczne, z zachowaniem zgodności z RODO i przepisami o ochronie danych pacjenta.
-
-Rozdział ma następującą strukturę:
-
-1. **1.1 Interesariusze i ich problemy**: kto korzysta z systemu lub ma na niego wpływ i jakie problemy system ma rozwiązać.
-2. **1.2 Wymagania funkcjonalne (FR)**: co system musi robić.
-3. **1.3 Wymagania niefunkcjonalne (NFR)**: jakie cechy jakościowe system musi spełniać.
-4. **1.4 Szacowanie skali systemu**: obliczenia „back of the envelope”, które pokazują rząd wielkości ruchu, danych i zasobów.
-5. **1.5 Powiązanie problemów interesariuszy z wymaganiami**: macierz pokazująca, które wymagania odpowiadają na które problemy.
 
 ### 1.1. Interesariusze i ich problemy
 
@@ -173,45 +164,37 @@ Instytucje odpowiedzialne za nadzór nad przestrzeganiem przepisów dotyczących
 
 ### 1.2. Wymagania funkcjonalne (FR)
 
-Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano osiem obszarów wymagań funkcjonalnych:
+Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano siedem obszarów wymagań funkcjonalnych:
 
 | Obszar                               | Prefiks | Liczba wymagań |
 | ------------------------------------ | ------- | -------------- |
-| Wizyty                               | FR-WIZ  | 10             |
-| Telekonsultacje                      | FR-TEL  | 9              |
-| Dokumentacja medyczna                | FR-DOK  | 7              |
+| Wizyty i teleporady                  | FR-WIZ  | 15             |
+| Dokumentacja medyczna                | FR-DOK  | 9              |
 | Zlecenia i wyniki                    | FR-ZLE  | 7              |
-| Integracje zewnętrzne                | FR-INT  | 6              |
+| Integracje zewnętrzne                | FR-INT  | 7              |
 | Rozliczenia                          | FR-ROZ  | 6              |
 | Analityka i raportowanie             | FR-ANA  | 6              |
 | Tożsamość, uprawnienia, zgody, audyt | FR-IAM  | 6              |
 
-#### 1.2.1. Wizyty (FR-WIZ)
+#### 1.2.1. Wizyty i teleporady (FR-WIZ)
 
-- **FR-WIZ-01**: Pacjent musi mieć możliwość umówienia wizyty przez stronę internetową lub aplikację.
-- **FR-WIZ-02**: System musi wysłać pacjentowi przypomnienie na 24 h przed wizytą.
-- **FR-WIZ-03**: System musi wyświetlić aktualny grafik lekarza przy umawianiu wizyty.
+- **FR-WIZ-01**: Pacjent musi mieć możliwość umówienia wizyty stacjonarnej lub teleporady przez stronę internetową lub aplikację.
+- **FR-WIZ-02**: System musi wysłać pacjentowi przypomnienie na 24 h przed wizytą stacjonarną lub teleporadą albo na 1 h przed nią, jeżeli wizyta jest umawiana tego samego dnia.
+- **FR-WIZ-03**: System musi wyświetlić aktualny grafik lekarza przy umawianiu wizyty stacjonarnej lub teleporady.
 - **FR-WIZ-04**: System musi zarezerwować wybrany termin w chwili potwierdzenia wizyty i uniemożliwić jego ponowną rezerwację przez innego pacjenta.
-- **FR-WIZ-05**: Pacjent musi mieć możliwość odwołania wizyty przez stronę internetową lub aplikację.
+- **FR-WIZ-05**: Pacjent musi mieć możliwość odwołania wizyty stacjonarnej lub teleporady przez stronę internetową lub aplikację.
 - **FR-WIZ-06**: System musi umożliwiać wprowadzenie wizyty przez personel placówki w przypadku umówienia wizyty telefonicznie lub w placówce.
-- **FR-WIZ-07**: System musi umożliwiać odwołanie wizyty przez personel placówki (np. lekarza).
-- **FR-WIZ-08**: System musi umożliwiać zarządzanie grafikiem lekarza poprzez wprowadzanie jego godzin pracy.
-- **FR-WIZ-09**: System musi udostępniać aktualne dane o statusie wizyt na potrzeby analityki.
+- **FR-WIZ-07**: System musi umożliwiać odwołanie wizyty stacjonarnej lub teleporady przez personel placówki (np. lekarza).
+- **FR-WIZ-08**: System musi umożliwiać zarządzanie grafikiem lekarza poprzez wprowadzanie jego godzin pracy, z podziałem na wizyty stacjonarne i teleporady.
+- **FR-WIZ-09**: System musi udostępniać aktualne dane o statusie wizyt stacjonarnych i teleporad na potrzeby analityki.
 - **FR-WIZ-10**: System musi umożliwiać administracji placówki zarządzanie zasobami (gabinety, sprzęt diagnostyczny) i przypisywanie ich do grafików lekarzy.
+- **FR-WIZ-11**: System musi umożliwiać bezpieczne przesyłanie dokumentacji medycznej w trakcie teleporady.
+- **FR-WIZ-12**: System musi umożliwiać przeprowadzenie teleporady poprzez połączenie wideo lub czat w aplikacji lub na stronie internetowej.
+- **FR-WIZ-13**: Przy rezerwacji wizyty NFZ wymagającej skierowania system musi zweryfikować w P1 e-skierowanie (kod lub klucz) i powiązać je z wizytą. Wyjątki dla świadczeń bez skierowania są zgodne z przepisami.
+- **FR-WIZ-14**: Dla zakresów objętych Centralną e-Rejestracją (CeR) system musi przekazywać do CeR harmonogramy i wolne terminy oraz przyjmować z CeR rezerwacje, zmiany i odwołania. Ten sam termin nie może zostać zarezerwowany jednocześnie w SOZ i w CeR.
+- **FR-WIZ-15**: System musi prowadzić listy oczekujących na świadczenia finansowane przez NFZ i przekazywać do NFZ wymagane informacje o harmonogramach przyjęć.
 
-#### 1.2.2. Telekonsultacje (FR-TEL)
-
-- **FR-TEL-01**: Pacjent musi mieć możliwość umówienia telekonsultacji przez stronę internetową lub aplikację.
-- **FR-TEL-02**: System musi wysłać pacjentowi przypomnienie na 24 h przed teleporadą lub na 1 h przed nią, jeżeli teleporada jest umawiana tego samego dnia.
-- **FR-TEL-03**: System musi wyświetlić aktualny grafik lekarza przy umawianiu teleporady.
-- **FR-TEL-04**: Pacjent musi mieć możliwość odwołania teleporady przez stronę internetową lub aplikację.
-- **FR-TEL-05**: System musi umożliwiać odwołanie teleporady przez personel placówki (np. lekarza).
-- **FR-TEL-06**: System musi umożliwiać bezpieczne przesyłanie dokumentacji medycznej w trakcie teleporady.
-- **FR-TEL-07**: System musi umożliwiać zarządzanie grafikiem lekarza przez wprowadzenie jego godzin pracy przeznaczonych na teleporady.
-- **FR-TEL-08**: System musi udostępniać aktualne dane o statusie teleporad na potrzeby analityki.
-- **FR-TEL-09**: System musi umożliwiać przeprowadzenie teleporady poprzez połączenie wideo lub czat w aplikacji lub na stronie internetowej.
-
-#### 1.2.3. Dokumentacja medyczna (FR-DOK)
+#### 1.2.2. Dokumentacja medyczna (FR-DOK)
 
 - **FR-DOK-01**: System musi umożliwiać pacjentowi dostęp do jego dokumentacji medycznej poprzez stronę internetową lub aplikację.
 - **FR-DOK-02**: System musi prowadzić jedną kartotekę pacjenta i rozpoznawać pacjenta zarejestrowanego wcześniej w innej placówce (np. po numerze PESEL).
@@ -220,8 +203,10 @@ Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano 
 - **FR-DOK-05**: System musi przedstawiać lekarzowi podsumowanie informacji o pacjencie, zawierające m.in. informacje o alergiach, chorobach przewlekłych i lekach przyjmowanych na stałe.
 - **FR-DOK-06**: System musi umożliwiać lekarzowi wprowadzanie korekt do dokumentacji medycznej, jednocześnie przechowując historię zmian.
 - **FR-DOK-07**: System musi powiadamiać pacjenta o nowych zaleceniach lekarskich i nowych wpisach w jego dokumentacji (np. po zakończeniu wizyty lub wypisie ze szpitala), z wykorzystaniem kanałów wybranych przez pacjenta (FR-IAM-05).
+- **FR-DOK-08**: Lekarz musi mieć możliwość wystawienia podpisanej e-recepty i e-skierowania. Dokument jest rejestrowany w P1 w trakcie wystawiania, a pacjent otrzymuje kod (portal, aplikacja, SMS/e-mail zgodnie z FR-IAM-05). Przy niedostępności P1 system obsługuje tryb awaryjny dopuszczony przepisami.
+- **FR-DOK-09**: System musi udostępniać dokumentację na wniosek pacjenta lub osoby upoważnionej (wgląd, kopia, wyciąg) i prowadzić wykaz udostępnień. Dokumentacji nie usuwa się przed upływem okresu przechowywania (NFR-ZGO-02), także na żądanie usunięcia danych z RODO.
 
-#### 1.2.4. Zlecenia i wyniki (FR-ZLE)
+#### 1.2.3. Zlecenia i wyniki (FR-ZLE)
 
 - **FR-ZLE-01**: System musi umożliwiać lekarzowi wystawienie zlecenia badania laboratoryjnego i przekazanie go do laboratorium.
 - **FR-ZLE-02**: System musi umożliwiać lekarzowi wystawienie zlecenia badania obrazowego (np. RTG, TK, MRI).
@@ -231,16 +216,17 @@ Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano 
 - **FR-ZLE-06**: System musi niezwłocznie powiadomić lekarza zlecającego w trybie pilnym o wyniku oznaczonym przez laboratorium jako krytyczny.
 - **FR-ZLE-07**: System musi umożliwiać lekarzowi przeglądanie wyników badań laboratoryjnych, obrazów oraz opisów badań obrazowych, w tym porównanie wyników tego samego badania w czasie.
 
-#### 1.2.5. Integracje zewnętrzne (FR-INT)
+#### 1.2.4. Integracje zewnętrzne (FR-INT)
 
-- **FR-INT-01**: System musi odbierać z systemów HIS szpitali informacje o przyjęciach i wypisach pacjentów oraz dokumentację medyczną powstałą w HIS.
+- **FR-INT-01**: System musi odbierać z systemów HIS szpitali informacje o pobytach (przyjęcie, przeniesienie, wypis, zajęte łóżko), będące źródłem danych dla FR-ANA-01 i FR-ANA-03, oraz dokumentację medyczną powstałą w HIS.
 - **FR-INT-02**: System musi przekazywać zlecenia badań do systemów LIS laboratoriów oraz odbierać z nich wyniki badań.
 - **FR-INT-03**: System musi odbierać z systemów PACS placówek obrazy i opisy badań obrazowych i przechowywać je w centralnym archiwum dostępnym dla wszystkich placówek sieci.
-- **FR-INT-04**: System musi przekazywać do krajowej platformy e-zdrowia (P1) informacje o zdarzeniach medycznych, e-recepty i e-skierowania.
+- **FR-INT-04**: System musi raportować do krajowej platformy e-zdrowia (P1) zdarzenia medyczne i indeksować w niej EDM, rejestrować e-recepty i e-skierowania oraz wymieniać dane z CeR. Dokumenty muszą być zgodne z PIK HL7 CDA i specyfikacjami CeZ (NFR-IOP-02).
 - **FR-INT-05**: System musi weryfikować w systemach NFZ uprawnienia pacjenta do świadczeń finansowanych ze środków publicznych oraz przekazywać dane rozliczeniowe do NFZ.
 - **FR-INT-06**: System musi umożliwiać wymianę dokumentacji medycznej i skierowań z placówkami spoza sieci z wykorzystaniem standardów HL7 i FHIR.
+- **FR-INT-07**: Jeżeli przychodnie realizują POZ, system musi obsługiwać deklaracje wyboru POZ składane przez P1.
 
-#### 1.2.6. Rozliczenia (FR-ROZ)
+#### 1.2.5. Rozliczenia (FR-ROZ)
 
 - **FR-ROZ-01**: System musi umożliwiać administracji placówek zarządzanie cennikiem usług płatnych (wizyty, teleporady, badania), z możliwością różnicowania cen między placówkami.
 - **FR-ROZ-02**: System musi umożliwiać pacjentowi opłacenie wizyty prywatnej online podczas jej umawiania lub w placówce.
@@ -249,7 +235,7 @@ Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano 
 - **FR-ROZ-05**: System musi rejestrować świadczenia udzielone w ramach NFZ i przygotowywać na ich podstawie dane sprawozdawcze do przekazania do NFZ.
 - **FR-ROZ-06**: System musi umożliwiać administracji przeglądanie zestawień przychodów i rozliczeń z podziałem na placówki, okresy i źródło finansowania (NFZ, prywatne).
 
-#### 1.2.7. Analityka i raportowanie (FR-ANA)
+#### 1.2.6. Analityka i raportowanie (FR-ANA)
 
 - **FR-ANA-01**: System musi udostępniać zarządowi i administracji placówek panel operacyjny z informacjami o liczbie wizyt, obłożeniu gabinetów i łóżek oraz czasie oczekiwania na wizytę, z podziałem na placówki.
 - **FR-ANA-02**: System musi prezentować statystyki wizyt odwołanych oraz nieodbytych z powodu nieobecności pacjenta.
@@ -258,7 +244,7 @@ Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano 
 - **FR-ANA-05**: System musi automatycznie generować raporty cykliczne i udostępniać je uprawnionym odbiorcom.
 - **FR-ANA-06**: System musi prezentować dane analityczne wyłącznie w postaci zagregowanej lub pseudonimizowanej, bez danych umożliwiających identyfikację pacjenta.
 
-#### 1.2.8. Tożsamość, uprawnienia, zgody, audyt (FR-IAM)
+#### 1.2.7. Tożsamość, uprawnienia, zgody, audyt (FR-IAM)
 
 - **FR-IAM-01**: System musi umożliwiać pacjentowi założenie konta i logowanie z potwierdzeniem tożsamości (np. przez krajowy węzeł identyfikacji elektronicznej).
 - **FR-IAM-02**: System musi umożliwiać administratorowi zarządzanie kontami personelu oraz przypisywanie im ról (np. lekarz, pielęgniarka, rejestracja, laborant, analityk, administrator) i placówek.
@@ -353,7 +339,7 @@ Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono d
 - **NFR-IOP-02**: Dokumenty przekazywane do platformy P1 muszą być zgodne ze specyfikacjami Centrum e-Zdrowia.
 - **NFR-IOP-03**: Obrazy diagnostyczne muszą być przechowywane i wymieniane w standardowym formacie obrazowania medycznego, obsługiwanym przez systemy PACS placówek.
 - **NFR-IOP-04**: Dane kliniczne muszą być kodowane z wykorzystaniem standardowych klasyfikacji medycznych wymaganych przez NFZ i Centrum e-Zdrowia.
-- **NFR-IOP-05**: Niedostępność systemu zewnętrznego (np. P1, NFZ, LIS) nie może blokować pracy użytkowników. Komunikaty muszą być buforowane w kolejkach i automatycznie ponawiane.
+- **NFR-IOP-05**: Operacje wymagające odpowiedzi P1 w czasie rzeczywistym (wystawienie e-recepty i e-skierowania, weryfikacja e-skierowania, rezerwacja w CeR) są synchroniczne. Przy niedostępności P1 system przechodzi w tryb awaryjny. Pozostałe komunikaty (zdarzenia medyczne, indeksy EDM, sprawozdania NFZ, eWUŚ) są buforowane w kolejkach i automatycznie ponawiane.
 - **NFR-IOP-06**: Interfejsy API systemu muszą być udokumentowane i wersjonowane.
 
 #### 1.3.8. Monitorowanie i utrzymanie (NFR-MON)
@@ -374,7 +360,7 @@ Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono d
 
 ---
 
-### 1.4. Szacowanie skali systemu (back of the envelope)
+### 1.4. Szacowanie skali systemu
 
 Celem szacunku jest ustalenie rzędu wielkości ruchu, danych i zasobów, aby dobrać właściwą klasę rozwiązań architektonicznych. Wszystkie wartości są przybliżone i zaokrąglone.
 
@@ -538,8 +524,8 @@ Z systemu korzystają trzy grupy użytkowników: pacjenci (także opiekunowie i 
 | ----------------------- | ------------------------------------------------------------------------------- | -------------------- |
 | Systemy szpitalne       | HIS i PACS szpitali: przesyłają informacje o pobytach, dokumentację i obrazy    | FR-INT-01, FR-INT-03 |
 | Laboratoria             | Systemy LIS: przyjmują zlecenia i odsyłają wyniki                               | FR-INT-02, FR-ZLE-03 |
-| Platforma P1            | Przyjmuje zdarzenia medyczne, e-recepty i e-skierowania                         | FR-INT-04            |
-| NFZ                     | Weryfikuje uprawnienia pacjentów (eWUŚ) i przyjmuje dane sprawozdawcze          | FR-INT-05, FR-ROZ-05 |
+| Platforma P1            | Rejestruje e-recepty i e-skierowania, przyjmuje zdarzenia medyczne i indeksy EDM, obsługuje CeR i deklaracje POZ | FR-INT-04, FR-INT-07, FR-DOK-08, FR-WIZ-13, FR-WIZ-14 |
+| NFZ                     | Weryfikuje uprawnienia pacjentów (eWUŚ), przyjmuje listy oczekujących i dane sprawozdawcze | FR-INT-05, FR-ROZ-05, FR-WIZ-15 |
 | Węzeł Krajowy           | Potwierdza tożsamość pacjentów przy zakładaniu konta i logowaniu                | FR-IAM-01            |
 | Bramka płatności        | Obsługuje płatności online i zwroty                                             | FR-ROZ-02, FR-ROZ-03 |
 | Dostawcy SMS / e-mail   | Doręczają powiadomienia i przypomnienia                                         | FR-WIZ-02, FR-ZLE-05 |
@@ -587,13 +573,13 @@ Na diagramie przeglądowym monitorowanie ma jedną relację z bramą API, która
 
 ![Diagram kontenerów SOZ - obsługa pacjenta](objects/02a-kontenery-pacjent.svg)
 
-Pacjent loguje się przez usługę Tożsamość i dostęp, która potwierdza jego tożsamość w Węźle Krajowym. Żądania z portalu i aplikacji trafiają przez bramę API do usługi Wizyty. Przy rezerwacji usługa sprawdza uprawnienia NFZ przez usługę integracji i zleca płatność w usłudze Rozliczenia, która korzysta z bramki płatności. Zmiany wizyt są publikowane w kolejce zdarzeń, skąd odbiera je usługa Powiadomienia i wysyła SMS lub e-mail. Połączenie wideo lub czat teleporady jest zestawiane bezpośrednio między aplikacją a usługą Telekonsultacje, bez przechodzenia strumienia przez bramę API.
+Pacjent loguje się przez usługę Tożsamość i dostęp, która potwierdza jego tożsamość w Węźle Krajowym. Żądania z portalu i aplikacji trafiają przez bramę API do usługi Wizyty. Przy rezerwacji usługa sprawdza przez usługę integracji uprawnienia NFZ i e-skierowanie oraz synchronizuje terminy z CeR, skąd przyjmuje też rezerwacje. Zleca również płatność w usłudze Rozliczenia, która korzysta z bramki płatności. Zmiany wizyt są publikowane w kolejce zdarzeń, skąd odbiera je usługa Powiadomienia i wysyła SMS lub e-mail. Połączenie wideo lub czat teleporady jest zestawiane bezpośrednio między aplikacją a usługą Telekonsultacje, bez przechodzenia strumienia przez bramę API (FR-WIZ-11, FR-WIZ-12).
 
 #### Obsługa kliniczna
 
 ![Diagram kontenerów SOZ - obsługa kliniczna](objects/02b-kontenery-klinika.svg)
 
-Personel medyczny pracuje w panelu lekarza, który przez bramę API korzysta z usług Dokumentacja medyczna oraz Zlecenia i wyniki. Zlecenia są publikowane w kolejce i przekazywane przez usługę integracji do laboratoriów. Wyniki wracają tą samą drogą do dokumentacji pacjenta i do usługi Powiadomienia, która w przypadku wyniku krytycznego wysyła pilny alert do panelu lekarza (NFR-WYD-03). Systemy HIS przesyłają informacje o pobytach, dokumentację i obrazy. Obrazy są archiwizowane w magazynie obiektów, z którego panel lekarza wyświetla je bezpośrednio (NFR-WYD-05). Te relacje widać na diagramie przeglądowym. Zdarzenia medyczne są raportowane do platformy P1.
+Personel medyczny pracuje w panelu lekarza, który przez bramę API korzysta z usług Dokumentacja medyczna oraz Zlecenia i wyniki. Zlecenia są publikowane w kolejce i przekazywane przez usługę integracji do laboratoriów. Wyniki wracają tą samą drogą do dokumentacji pacjenta i do usługi Powiadomienia, która w przypadku wyniku krytycznego wysyła pilny alert do panelu lekarza (NFR-WYD-03). Systemy HIS przesyłają informacje o pobytach, dokumentację i obrazy. Obrazy są archiwizowane w magazynie obiektów, z którego panel lekarza wyświetla je bezpośrednio (NFR-WYD-05). Te relacje widać na diagramie przeglądowym. Dokumentacja medyczna rejestruje e-recepty i e-skierowania w platformie P1 synchronicznie, przez usługę integracji (FR-DOK-08). Zdarzenia medyczne i indeksy EDM są raportowane do P1 asynchronicznie.
 
 ---
 
@@ -606,12 +592,13 @@ Do szczegółowego opisu wybrano usługę **Wizyty**:
 | Komponent                  | Odpowiedzialność                                                                | Wymagania                    |
 | -------------------------- | ------------------------------------------------------------------------------- | ---------------------------- |
 | Obsługa żądań              | Przyjmuje żądania pacjentów i rejestracji, sprawdza uprawnienia                 | FR-WIZ-01/05/06/07, NFR-BEZ-03 |
-| Grafiki lekarzy            | Godziny pracy, przypisane gabinety i sprzęt, podział na terminy                 | FR-WIZ-08/10, FR-TEL-07      |
+| Grafiki lekarzy            | Godziny pracy, przypisane gabinety i sprzęt, podział na terminy                 | FR-WIZ-08/10                 |
 | Wyszukiwanie terminów      | Szybki podgląd aktualnych wolnych terminów                                      | FR-WIZ-03, NFR-WYD-01        |
-| Rezerwacja terminu         | Rezerwuje termin tak, by nie mógł go zająć nikt inny                            | FR-WIZ-04, FR-TEL-01         |
+| Rezerwacja terminu         | Rezerwuje termin tak, by nie mógł go zająć nikt inny                            | FR-WIZ-01/04                 |
 | Odwołania i zwroty         | Odwołuje wizytę i zleca zwrot zgodnie z regulaminem placówki                    | FR-WIZ-05/07, FR-ROZ-03      |
-| Przypomnienia              | Planuje przypomnienia na 24 h (lub 1 h) przed wizytą                            | FR-WIZ-02, FR-TEL-02         |
-| Weryfikacja uprawnień NFZ  | Sprawdza ubezpieczenie pacjenta, nie blokując rezerwacji                        | FR-INT-05, NFR-IOP-05        |
+| Przypomnienia              | Planuje przypomnienia na 24 h (lub 1 h) przed wizytą                            | FR-WIZ-02                    |
+| Weryfikacja uprawnień i skierowań | Sprawdza ubezpieczenie (eWUŚ) bez blokowania rezerwacji i e-skierowanie w P1 | FR-INT-05, FR-WIZ-13, NFR-IOP-05 |
+| Synchronizacja z CeR       | Przekazuje terminy do CeR, przyjmuje z niej rezerwacje, zmiany i odwołania      | FR-WIZ-14, NFR-IOP-05        |
 | Publikacja zdarzeń         | Niezawodnie publikuje zmiany wizyt dla innych usług i analityki                 | NFR-NIE-06, FR-WIZ-09        |
 
 **Przebieg rezerwacji wizyty:**
@@ -619,10 +606,11 @@ Do szczegółowego opisu wybrano usługę **Wizyty**:
 1. Obsługa żądań przyjmuje żądanie z bramy API i sprawdza uprawnienia w usłudze Tożsamość i dostęp.
 2. Wyszukiwanie terminów pokazuje wolne terminy, aktualizowane przez komponent Grafiki lekarzy.
 3. Rezerwacja terminu zapisuje rezerwację w bazie w jednej transakcji, dzięki czemu termin nie może zostać zajęty dwukrotnie (FR-WIZ-04).
-4. Weryfikacja uprawnień NFZ odpytuje eWUŚ przez usługę integracji. Niedostępność NFZ nie blokuje rezerwacji, a weryfikacja jest ponawiana później (NFR-IOP-05).
+4. Weryfikacja uprawnień i skierowań odpytuje eWUŚ przez usługę integracji. Niedostępność NFZ nie blokuje rezerwacji, a weryfikacja jest ponawiana później. E-skierowanie jest weryfikowane w P1 synchronicznie (FR-WIZ-13, NFR-IOP-05).
 5. Dla wizyty prywatnej Rezerwacja terminu zleca płatność w usłudze Rozliczenia.
 6. Publikacja zdarzeń przekazuje informację o rezerwacji do kolejki. Zdarzenie zapisywane jest razem z rezerwacją, więc nie zostanie utracone nawet przy chwilowej awarii kolejki (NFR-NIE-06).
-7. Przypomnienia cyklicznie odczytują nadchodzące wizyty i publikują zdarzenia, na podstawie których usługa Powiadomienia wysyła przypomnienia (FR-WIZ-02).
+7. Synchronizacja z CeR przekazuje do CeR wolne terminy z Grafików lekarzy. Rezerwacje z CeR trafiają do Rezerwacji terminu, która blokuje termin tak samo jak przy rezerwacji w SOZ (FR-WIZ-14).
+8. Przypomnienia cyklicznie odczytują nadchodzące wizyty i publikują zdarzenia, na podstawie których usługa Powiadomienia wysyła przypomnienia (FR-WIZ-02).
 
 ---
 
@@ -661,7 +649,7 @@ Każda z 25 placówek łączy się z chmurą szyfrowanym tunelem VPN. Komunikaty
 Krotności relacji są podane na diagramie. Przyjęte uproszczenia:
 
 - Rola jest atrybutem pracownika, a nie osobną encją. Pracownik może mieć wiele ról i placówek (FR-IAM-02).
-- Dokument medyczny i wynik badania są wersjonowane. Korekta tworzy nową wersję, a poprzednia zostaje zachowana (FR-DOK-06, FR-ZLE-03).
+- Dokument medyczny i wynik badania są wersjonowane. Korekta tworzy nową wersję, a poprzednia zostaje zachowana (FR-DOK-06, FR-ZLE-03). Dokumentacji nie usuwa się przed upływem okresu przechowywania (FR-DOK-09).
 - Obrazy są przechowywane w magazynie obiektów, a encja Badanie obrazowe przechowuje opis i odwołania do nich.
 
 ---

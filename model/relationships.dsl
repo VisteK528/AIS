@@ -60,7 +60,13 @@ soz.integration -> soz.eventQueue "Wymienia komunikaty"
 soz.appointments -> soz.billing "Zleca płatność i zwrot" {
     tags "Szczegół"
 }
-soz.appointments -> soz.integration "Weryfikuje uprawnienia NFZ" {
+soz.appointments -> soz.integration "Weryfikuje eWUŚ i e-skierowanie, synchronizuje terminy z CeR" {
+    tags "Szczegół"
+}
+soz.integration -> soz.appointments "Przekazuje rezerwacje z CeR" {
+    tags "Szczegół"
+}
+soz.records -> soz.integration "Rejestruje e-recepty i e-skierowania, synchronicznie" {
     tags "Szczegół"
 }
 soz.notifications -> soz.doctorPanel "Wysyła pilne alerty" {
@@ -86,7 +92,6 @@ soz.identity -> soz.auditLog "Rejestruje dostęp do danych" {
 soz.records -> soz.blobStore "Przechowuje dokumenty"
 soz.orders -> soz.blobStore "Przechowuje wyniki PDF"
 soz.integration -> soz.blobStore "Archiwizuje obrazy"
-soz.doctorPanel -> soz.blobStore "Wyświetla obrazy diagnostyczne"
 
 # ---------- Monitorowanie (jedna strzałka reprezentuje telemetrię wszystkich usług) ----------
 soz.apiGateway -> soz.monitoring "Wysyła metryki, logi i ślady" {
@@ -99,7 +104,7 @@ soz.billing -> paymentGateway "Obsługuje płatności i zwroty"
 soz.notifications -> messaging "Wysyła SMS i e-mail"
 his -> soz.integration "Przesyła pobyty, dokumenty i obrazy"
 soz.integration -> lis "Przesyła zlecenia, odbiera wyniki"
-soz.integration -> p1 "Raportuje zdarzenia medyczne"
+soz.integration -> p1 "Rejestruje e-recepty i e-skierowania, raportuje ZM, indeksuje EDM"
 soz.integration -> nfz "Weryfikuje uprawnienia, sprawozdaje"
 externalFacilities -> soz.integration "Wymienia dokumentację i skierowania"
 
@@ -111,8 +116,12 @@ soz.appointments.requestHandler -> soz.appointments.booking "Rezerwuje"
 soz.appointments.requestHandler -> soz.appointments.cancellation "Odwołuje"
 soz.appointments.requestHandler -> soz.appointments.schedules "Zmienia grafik"
 soz.appointments.schedules -> soz.appointments.slotSearch "Aktualizuje wolne terminy"
-soz.appointments.booking -> soz.appointments.eligibility "Sprawdza uprawnienia NFZ"
-soz.appointments.eligibility -> soz.integration "Pyta eWUŚ"
+soz.appointments.booking -> soz.appointments.eligibility "Sprawdza uprawnienia"
+soz.appointments.eligibility -> soz.integration "Pyta eWUŚ, weryfikuje e-skierowanie"
+soz.appointments.schedules -> soz.appointments.cerSync "Zgłasza wolne terminy"
+soz.appointments.cerSync -> soz.integration "Wysyła terminy"
+soz.integration -> soz.appointments.cerSync "Przekazuje rezerwacje"
+soz.appointments.cerSync -> soz.appointments.booking "Rezerwuje termin"
 soz.appointments.booking -> soz.billing "Zleca płatność"
 soz.appointments.cancellation -> soz.billing "Zleca zwrot"
 soz.appointments.schedules -> soz.database "Zapisuje grafiki"

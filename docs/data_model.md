@@ -9,11 +9,14 @@ Diagram encji jest w Structurizr: elementy niestandardowe w `model/data_model.ds
 | Pacjent | PESEL, dane osobowe, kontakt | Dokumentacja medyczna (kartoteka) | FR-DOK-02 |
 | Placówka | nazwa, typ, adres, cennik | Wizyty (konfiguracja) | NFR-SKA-04, FR-ROZ-01 |
 | Pracownik | nr PWZ, specjalizacja, role | Tożsamość i dostęp | FR-IAM-02 |
-| Grafik | godziny pracy, tryb wizyt | Wizyty | FR-WIZ-08, FR-TEL-07 |
-| Termin | początek, koniec, status | Wizyty | FR-WIZ-03/04 |
-| Wizyta | typ, status, finansowanie (NFZ / prywatne) | Wizyty | FR-WIZ-01..09, FR-ROZ-05 |
-| Telekonsultacja | tryb (wideo / czat), status | Telekonsultacje | FR-TEL-06/09 |
+| Grafik | godziny pracy, tryb wizyt | Wizyty | FR-WIZ-08 |
+| Termin | początek, koniec, status, id w CeR | Wizyty | FR-WIZ-03/04/14 |
+| Wizyta | typ, status, finansowanie (NFZ / prywatne) | Wizyty | FR-WIZ-01..09/13, FR-ROZ-05 |
+| Telekonsultacja | tryb (wideo / czat), status | Telekonsultacje | FR-WIZ-11/12 |
 | Dokument medyczny | treść, rozpoznania, wersja, podpis | Dokumentacja medyczna | FR-DOK-03..06, NFR-ZGO-03 |
+| Recepta | kod, status, data | Dokumentacja medyczna | FR-DOK-08, FR-INT-04 |
+| Skierowanie | kod, rodzaj, status | Dokumentacja medyczna | FR-DOK-08, FR-WIZ-13 |
+| Pobyt | przyjęcie, wypis, oddział, łóżko | Dokumentacja medyczna (z HIS) | FR-INT-01, FR-ANA-01/03 |
 | Zlecenie | rodzaj badania, status | Zlecenia i wyniki | FR-ZLE-01/02/04 |
 | Wynik badania | wartość, flaga krytyczna, wersja | Zlecenia i wyniki | FR-ZLE-03/05/06 |
 | Badanie obrazowe | modalność, obrazy, opis | Zlecenia i wyniki (obrazy w magazynie obiektów) | FR-ZLE-02/07, FR-INT-03 |
@@ -40,6 +43,11 @@ Diagram encji jest w Structurizr: elementy niestandardowe w `model/data_model.ds
 | Zlecenie ma Wyniki badania | 1 : N |
 | Zlecenie realizowane jako Badanie obrazowe | 1 : 0..1 |
 | Wpis audytu dotyczy Pacjenta | N : 1 |
+| Wizyta wystawia Receptę | 1 : N |
+| Wizyta realizuje Skierowanie | N : 0..1 |
+| Wizyta wystawia Skierowanie | 1 : N |
+| Pacjent odbywa Pobyt | 1 : N |
+| Placówka przyjmuje na Pobyt | 1 : N |
 
 ## Uproszczenia
 - **Rola** jest atrybutem Pracownika; nie ma osobnej encji. Pracownik może mieć wiele ról i placówek (FR-IAM-02).

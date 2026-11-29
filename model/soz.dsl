@@ -8,21 +8,21 @@ soz = softwareSystem "System Opieki Zdrowotnej (SOZ)" "Łączy pacjentów, lekar
             tags "Przeglądarka"
             properties {
                 "Klasa usług" "K2"
-                "Wymagania" "FR-WIZ-01/05, FR-TEL-01/04, FR-DOK-01, FR-ROZ-02/04, FR-IAM-04/05, NFR-UZY-01..03"
+                "Wymagania" "FR-WIZ-01/05, FR-DOK-01/09, FR-ROZ-02/04, FR-IAM-04/05, NFR-UZY-01..03"
             }
         }
         mobileApp = container "Aplikacja mobilna" "Funkcje portalu pacjenta na telefonie." {
             tags "Mobilna"
             properties {
                 "Klasa usług" "K2"
-                "Wymagania" "FR-WIZ-01, FR-TEL-09, NFR-UZY-02"
+                "Wymagania" "FR-WIZ-01/12, NFR-UZY-02"
             }
         }
         doctorPanel = container "Panel lekarza" "Panel personelu medycznego: dokumentacja, zlecenia, wyniki, obrazy i teleporady." {
             tags "Przeglądarka"
             properties {
                 "Klasa usług" "K1"
-                "Wymagania" "FR-DOK-03..06, FR-ZLE-01/02/07, FR-TEL-09, NFR-UZY-04"
+                "Wymagania" "FR-DOK-03..06/08, FR-ZLE-01/02/07, FR-WIZ-12, NFR-UZY-04"
             }
         }
         adminPanel = container "Panel administracji" "Rejestracja, grafiki, cenniki, konta i panele analityczne." {
@@ -38,7 +38,7 @@ soz = softwareSystem "System Opieki Zdrowotnej (SOZ)" "Łączy pacjentów, lekar
         appointments = container "Wizyty" "Grafiki lekarzy, zasoby placówek, wolne terminy, rezerwacje, odwołania i przypomnienia." {
             properties {
                 "Klasa usług" "K2"
-                "Wymagania" "FR-WIZ-01..10, FR-TEL-01..05/07, NFR-WYD-01"
+                "Wymagania" "FR-WIZ-01..10/13..15, NFR-WYD-01"
             }
 
             requestHandler = component "Obsługa żądań" "Przyjmuje żądania pacjentów i rejestracji, sprawdza uprawnienia." {
@@ -48,50 +48,55 @@ soz = softwareSystem "System Opieki Zdrowotnej (SOZ)" "Łączy pacjentów, lekar
             }
             schedules = component "Grafiki lekarzy" "Godziny pracy, przypisane gabinety i sprzęt, podział na terminy wizyt i teleporad." {
                 properties {
-                    "Wymagania" "FR-WIZ-08/10, FR-TEL-07, NFR-SKA-04"
+                    "Wymagania" "FR-WIZ-08/10, NFR-SKA-04"
                 }
             }
             slotSearch = component "Wyszukiwanie terminów" "Szybki podgląd aktualnych wolnych terminów." {
                 properties {
-                    "Wymagania" "FR-WIZ-03, FR-TEL-03, NFR-WYD-01"
+                    "Wymagania" "FR-WIZ-03, NFR-WYD-01"
                 }
             }
             booking = component "Rezerwacja terminu" "Rezerwuje termin tak, by nie mógł zająć go nikt inny." {
                 properties {
-                    "Wymagania" "FR-WIZ-04, FR-WIZ-01/06, FR-TEL-01"
+                    "Wymagania" "FR-WIZ-01/04/06/15"
                 }
             }
             cancellation = component "Odwołania i zwroty" "Odwołuje wizytę i zleca zwrot wg regulaminu placówki." {
                 properties {
-                    "Wymagania" "FR-WIZ-05/07, FR-TEL-04/05, FR-ROZ-03"
+                    "Wymagania" "FR-WIZ-05/07, FR-ROZ-03"
                 }
             }
             reminders = component "Przypomnienia" "Planuje przypomnienia 24 h (lub 1 h) przed wizytą." {
                 properties {
-                    "Wymagania" "FR-WIZ-02, FR-TEL-02"
+                    "Wymagania" "FR-WIZ-02"
                 }
             }
-            eligibility = component "Weryfikacja uprawnień NFZ" "Sprawdza ubezpieczenie pacjenta, nie blokując rezerwacji." {
+            eligibility = component "Weryfikacja uprawnień i skierowań" "eWUŚ (bez blokady rezerwacji) i e-skierowanie." {
                 properties {
-                    "Wymagania" "FR-INT-05, NFR-IOP-05"
+                    "Wymagania" "FR-INT-05, FR-WIZ-13, NFR-IOP-05"
+                }
+            }
+            cerSync = component "Synchronizacja z CeR" "Wysyła terminy do CeR, przyjmuje rezerwacje i odwołania." {
+                properties {
+                    "Wymagania" "FR-WIZ-14, NFR-IOP-05"
                 }
             }
             eventPublisher = component "Publikacja zdarzeń" "Niezawodnie publikuje zmiany wizyt dla innych usług i analityki." {
                 properties {
-                    "Wymagania" "NFR-NIE-06, FR-WIZ-09, FR-TEL-08"
+                    "Wymagania" "NFR-NIE-06, FR-WIZ-09"
                 }
             }
         }
         telehealth = container "Telekonsultacje" "Bezpieczne połączenia wideo i czat, przesyłanie dokumentów." {
             properties {
                 "Klasa usług" "K2"
-                "Wymagania" "FR-TEL-06/09, NFR-WYD-04, NFR-BEZ-06"
+                "Wymagania" "FR-WIZ-11/12, NFR-WYD-04, NFR-BEZ-06"
             }
         }
         records = container "Dokumentacja medyczna" "Jedna kartoteka pacjenta, wpisy z historią zmian i podpisem." {
             properties {
                 "Klasa usług" "K1"
-                "Wymagania" "FR-DOK-01..07, FR-INT-01, NFR-WYD-02, NFR-ZGO-02/03"
+                "Wymagania" "FR-DOK-01..09, FR-INT-01/04, NFR-WYD-02, NFR-ZGO-02/03"
             }
         }
         orders = container "Zlecenia i wyniki" "Zlecenia badań, statusy, wyniki z korektami, wyniki krytyczne." {
@@ -109,7 +114,7 @@ soz = softwareSystem "System Opieki Zdrowotnej (SOZ)" "Łączy pacjentów, lekar
         notifications = container "Powiadomienia" "Przypomnienia, nowe zalecenia i wpisy, informacje o wynikach, pilne alerty dla lekarzy." {
             properties {
                 "Klasa usług" "K2"
-                "Wymagania" "FR-WIZ-02, FR-TEL-02, FR-DOK-07, FR-ZLE-05/06, NFR-WYD-03"
+                "Wymagania" "FR-WIZ-02, FR-DOK-07/08, FR-ZLE-05/06, NFR-WYD-03"
             }
         }
     }
@@ -118,7 +123,7 @@ soz = softwareSystem "System Opieki Zdrowotnej (SOZ)" "Łączy pacjentów, lekar
         integration = container "Integracja HL7 / FHIR" "Wymiana danych z HIS, LIS, PACS, P1, NFZ i placówkami spoza sieci." {
             properties {
                 "Klasa usług" "K1"
-                "Wymagania" "FR-INT-01..06, NFR-IOP-01..05"
+                "Wymagania" "FR-INT-01..07, NFR-IOP-01..05"
             }
         }
         eventQueue = container "Kolejka zdarzeń" "Asynchroniczna komunikacja usług bez utraty i duplikatów komunikatów." {
