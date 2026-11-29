@@ -102,7 +102,7 @@ Główni użytkownicy platformy. Korzystają z portalu internetowego lub aplikac
 
 **Rola w systemie**
 
-Użytkownicy profesjonalni odpowiedzialni za diagnozowanie, leczenie pacjentów, prowadzenie dokumentacji medycznej oraz podejmowanie decyzji klinicznych. Do tej grupy należą lekarze (ok. 1050 osób) oraz pielęgniarki i położne (ok. 2300 osób). Te ostatnie są najliczniejszą grupą użytkowników systemu, bo prowadzą dokumentację pielęgniarską, realizują zlecenia i pracują zmianowo przez całą dobę. Z panelu personelu medycznego korzystają obie grupy, z uprawnieniami zależnymi od roli (FR-IAM-02).
+Użytkownicy profesjonalni odpowiedzialni za diagnozowanie, leczenie pacjentów, prowadzenie dokumentacji medycznej oraz podejmowanie decyzji klinicznych. Do tej grupy należą lekarze oraz pielęgniarki i położne. Te ostatnie są najliczniejszą grupą użytkowników systemu, bo prowadzą dokumentację pielęgniarską, realizują zlecenia i pracują zmianowo przez całą dobę. Z panelu personelu medycznego korzystają obie grupy, z uprawnieniami zależnymi od roli (FR-IAM-02).
 
 **Główne problemy lekarzy:**
 
@@ -328,11 +328,11 @@ Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono d
 
 #### 1.3.5. Bezpieczeństwo (NFR-BEZ)
 
-- **NFR-BEZ-01**: Uwierzytelnianie musi być realizowane przez centralną usługę tożsamości (OAuth 2.0, OpenID Connect) z jednokrotnym logowaniem (SSO) personelu we wszystkich placówkach.
+- **NFR-BEZ-01**: Uwierzytelnianie musi być realizowane przez centralną usługę tożsamości z jednokrotnym logowaniem (SSO) personelu we wszystkich placówkach.
 - **NFR-BEZ-02**: Personel musi logować się z użyciem uwierzytelniania wieloskładnikowego (MFA), a jego sesja musi wygasać po 15 min bezczynności.
 - **NFR-BEZ-03**: Autoryzacja musi być weryfikowana po stronie serwera przy każdym żądaniu, na podstawie roli użytkownika, placówki i relacji lekarz-pacjent, zgodnie z zasadą najmniejszych uprawnień.
 - **NFR-BEZ-04**: System musi zapewniać dostęp w trybie nadzwyczajnym („break-the-glass”) do dokumentacji pacjenta w stanie zagrożenia życia. Taki dostęp wymaga podania uzasadnienia i jest oznaczany w dzienniku audytu.
-- **NFR-BEZ-05**: Dane muszą być szyfrowane podczas przesyłania (TLS 1.2 lub nowszy) oraz przechowywania (AES-256), a klucze przechowywane w dedykowanej usłudze zarządzania kluczami.
+- **NFR-BEZ-05**: Dane muszą być szyfrowane podczas przesyłania oraz przechowywania z użyciem algorytmów i protokołów uznawanych za bezpieczne, a klucze przechowywane w dedykowanej usłudze zarządzania kluczami.
 - **NFR-BEZ-06**: Transmisja telekonsultacji musi być szyfrowana, a dostęp do sesji możliwy wyłącznie dla uwierzytelnionych uczestników.
 - **NFR-BEZ-07**: System musi przechodzić testy penetracyjne przed uruchomieniem i co najmniej raz w roku, a podatności krytyczne muszą być usuwane w ciągu 7 dni.
 - **NFR-BEZ-08**: Dziennik audytu musi być niemodyfikowalny i chroniony przed usunięciem, także przez administratorów.
@@ -349,10 +349,10 @@ Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono d
 
 #### 1.3.7. Interoperacyjność (NFR-IOP)
 
-- **NFR-IOP-01**: Wymiana danych medycznych z systemami zewnętrznymi musi odbywać się z wykorzystaniem standardu HL7 FHIR (R4), a w przypadku starszych systemów HIS i LIS z wykorzystaniem HL7 v2.
-- **NFR-IOP-02**: Dokumenty przekazywane do platformy P1 muszą być zgodne z Polską Implementacją Krajową HL7 CDA i specyfikacjami Centrum e-Zdrowia.
-- **NFR-IOP-03**: Obrazy diagnostyczne muszą być przechowywane i wymieniane w standardzie DICOM.
-- **NFR-IOP-04**: Dane kliniczne muszą być kodowane z wykorzystaniem standardowych klasyfikacji medycznych (np. ICD-10, ICD-9-PL, LOINC).
+- **NFR-IOP-01**: Wymiana danych medycznych z systemami zewnętrznymi musi odbywać się z wykorzystaniem otwartych, powszechnie przyjętych standardów wymiany danych medycznych, z obsługą starszych wersji standardów stosowanych przez istniejące systemy HIS i LIS.
+- **NFR-IOP-02**: Dokumenty przekazywane do platformy P1 muszą być zgodne ze specyfikacjami Centrum e-Zdrowia.
+- **NFR-IOP-03**: Obrazy diagnostyczne muszą być przechowywane i wymieniane w standardowym formacie obrazowania medycznego, obsługiwanym przez systemy PACS placówek.
+- **NFR-IOP-04**: Dane kliniczne muszą być kodowane z wykorzystaniem standardowych klasyfikacji medycznych wymaganych przez NFZ i Centrum e-Zdrowia.
 - **NFR-IOP-05**: Niedostępność systemu zewnętrznego (np. P1, NFZ, LIS) nie może blokować pracy użytkowników. Komunikaty muszą być buforowane w kolejkach i automatycznie ponawiane.
 - **NFR-IOP-06**: Interfejsy API systemu muszą być udokumentowane i wersjonowane.
 
@@ -362,12 +362,12 @@ Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono d
 - **NFR-MON-02**: System musi umożliwiać śledzenie przebiegu żądania przez wszystkie usługi (rozproszone śledzenie).
 - **NFR-MON-03**: System musi na bieżąco monitorować dostępność, czasy odpowiedzi, odsetek błędów i wykorzystanie zasobów usług.
 - **NFR-MON-04**: Przekroczenie progów monitorowanych metryk musi generować alert do zespołu utrzymania w ciągu 5 min.
-- **NFR-MON-05**: Nowe wersje usług muszą być wdrażane automatycznie (CI/CD), z możliwością wycofania wersji w ciągu 15 min.
+- **NFR-MON-05**: Nowe wersje usług muszą być wdrażane w sposób zautomatyzowany, z możliwością wycofania wersji w ciągu 15 min.
 
 #### 1.3.9. Użyteczność (NFR-UZY)
 
 - **NFR-UZY-01**: Portal pacjenta i aplikacja mobilna muszą spełniać wytyczne dostępności cyfrowej WCAG 2.1 na poziomie AA.
-- **NFR-UZY-02**: Portal i panel lekarza muszą działać w aktualnych wersjach popularnych przeglądarek i dostosowywać się do rozmiaru ekranu, a aplikacja mobilna musi działać na systemach iOS i Android.
+- **NFR-UZY-02**: Portal i panel lekarza muszą działać w aktualnych wersjach popularnych przeglądarek i dostosowywać się do rozmiaru ekranu, a aplikacja mobilna musi działać na najpopularniejszych mobilnych systemach operacyjnych.
 - **NFR-UZY-03**: Pacjent korzystający z systemu po raz pierwszy musi być w stanie umówić wizytę bez pomocy w czasie nie dłuższym niż 3 min.
 - **NFR-UZY-04**: Panel lekarza musi umożliwiać przejście z listy wizyt do podsumowania informacji o pacjencie w maksymalnie 2 kliknięciach.
 - **NFR-UZY-05**: Interfejsy systemu muszą być dostępne w języku polskim, z możliwością dodania kolejnych wersji językowych bez zmian w kodzie.
@@ -419,7 +419,7 @@ Szpitale pracują w systemie zmianowym, więc w szczycie z systemu korzysta mnie
 
 Zgodnie z NFR-SKA-01 przyjmujemy, że szczyt to ok. 3× średniego obciążenia. Średnio jest to więc ok. 100 RPS, czyli ok. **9 mln żądań na dobę**. Z zapasem ×2,5 względem szczytu projektujemy na około **750 RPS**.
 
-Proporcja odczytu do zapisu to 90/10, czyli ok. 30 zapisów na sekundę w szczycie. Przy 3 zapytaniach do bazy na żądanie daje to ok. 900 zapytań na sekundę w szczycie i ok. 2300 przy obciążeniu projektowym. Odczyty obsługują repliki, a primary przyjmuje ok. 10% ruchu. To nadal mieści się w jednym klastrze PostgreSQL z replikami odczytu.
+Proporcja odczytu do zapisu to 90/10, czyli ok. 30 zapisów na sekundę w szczycie. Przy 3 zapytaniach do bazy na żądanie daje to ok. 900 zapytań na sekundę w szczycie i ok. 2300 przy obciążeniu projektowym. Odczyty obsługują repliki, a primary przyjmuje ok. 10% ruchu. To nadal mieści się w jednym klastrze relacyjnej bazy danych z replikami odczytu.
 
 #### 1.4.4. Dane
 
@@ -481,7 +481,7 @@ Telemedycyna dominuje w ruchu sieciowym, dlatego serwery mediów skalujemy nieza
 | Warstwa            | Szacunek                                                                                                                                                                            |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | API                | 100-150 RPS na instancję (4 vCPU), czyli ok. 6 instancji na 750 RPS. Po 6 w każdej z 2 stref dostępności (NFR-NIE-01) daje to 12 instancji                                          |
-| Baza danych        | PostgreSQL, 1 primary i 2 repliki, 8-16 vCPU, 64 GB RAM, 8 TB dysku na węzeł                                                                                                        |
+| Baza danych        | Relacyjna baza danych, 1 primary i 2 repliki, 8-16 vCPU, 64 GB RAM, 8 TB dysku na węzeł                                                                                             |
 | Log audytowy       | magazyn append-only z blokadą WORM, ok. 6 TB w 5 lat (plus kopia DR)                                                                                                                |
 | Telemedycyna       | 300 sesji × 2 uczestników = 600 uczestników, po 150 na instancję serwera mediów, czyli 4 instancje i 1 zapasowa                                                                     |
 | Obrazy             | ok. 200 TB w magazynie obiektowym (horyzont 5 lat, z kopią DR), z warstwą gorącą i zimną                                                                                            |
