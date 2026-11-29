@@ -3,7 +3,7 @@
   "description" : "Description",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-11-29T18:59:01Z",
+  "lastModifiedDate" : "2026-11-29T19:45:34Z",
   "model" : {
     "customElements" : [ {
       "description" : "kto, kiedy, jakie dane",
@@ -335,7 +335,7 @@
           "id" : "171",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.web.e774189a-7fac-4b81-aaab-cf704b94607f"
+            "structurizr.dsl.identifier" : "prod.primary.web.3b503722-c402-48ba-b1f6-d60d5c08763d"
           },
           "relationships" : [ {
             "description" : "Wywołuje API",
@@ -358,7 +358,7 @@
           "id" : "172",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.web.72a21ddc-5c73-40a9-9a09-402f0a12e953"
+            "structurizr.dsl.identifier" : "prod.primary.web.68c4f353-6dcc-438f-84a2-f28c63f60ca6"
           },
           "relationships" : [ {
             "description" : "Wywołuje API",
@@ -381,7 +381,7 @@
           "id" : "173",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.web.5f84efb0-d762-40cc-892f-b8bbf3077f43"
+            "structurizr.dsl.identifier" : "prod.primary.web.02b26586-3f83-489b-bf23-5432f5194adc"
           },
           "relationships" : [ {
             "description" : "Wywołuje API",
@@ -407,6 +407,7 @@
             "containerInstances" : [ {
               "containerId" : "17",
               "deploymentGroups" : [ "Region podstawowy" ],
+              "description" : "Grafiki, terminy i rezerwacje.",
               "environment" : "Produkcja",
               "id" : "187",
               "instanceId" : 1,
@@ -420,7 +421,7 @@
                 "linkedRelationshipId" : "146",
                 "sourceId" : "187"
               }, {
-                "description" : "Weryfikuje eWUŚ i e-skierowanie, synchronizuje terminy z CeR",
+                "description" : "Weryfikuje eWUŚ i e-skierowanie, przekazuje terminy do CeR",
                 "destinationId" : "183",
                 "id" : "190",
                 "linkedRelationshipId" : "111",
@@ -445,8 +446,14 @@
                 "sourceId" : "187"
               }, {
                 "description" : "Przesyła plan dnia",
-                "destinationId" : "248",
-                "id" : "266",
+                "destinationId" : "244",
+                "id" : "275",
+                "sourceId" : "187",
+                "tags" : "Relationship,Infrastruktura"
+              }, {
+                "description" : "Przesyła plan dnia",
+                "destinationId" : "250",
+                "id" : "276",
                 "sourceId" : "187",
                 "tags" : "Relationship,Infrastruktura"
               } ],
@@ -458,7 +465,7 @@
               "id" : "193",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.c24b13fe-7f0e-4b51-992f-1560e5036988"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.f126ca46-8982-4ffd-8e2d-c2cd300870bf"
               },
               "relationships" : [ {
                 "description" : "Zapisuje dane",
@@ -475,7 +482,7 @@
               "id" : "197",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.f48e3062-bb0e-498b-927d-768bb2564174"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.1bf10634-1b09-4a64-aec0-43455341f88c"
               },
               "relationships" : [ {
                 "description" : "Rejestruje e-recepty i e-skierowania, synchronicznie",
@@ -510,7 +517,7 @@
               "id" : "202",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.dc10f410-ae96-47ba-bdee-fb3fdabe465d"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.f47e3d0e-2ed8-47eb-a745-a187d71f4021"
               },
               "relationships" : [ {
                 "description" : "Publikuje zdarzenia",
@@ -539,7 +546,7 @@
               "id" : "205",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.a88af4ed-cd3c-422b-9376-0924d8f79566"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.a0e53ffd-5c44-414e-8afd-08e8a8c4ebe6"
               },
               "relationships" : [ {
                 "description" : "Przekazuje sprawozdania NFZ",
@@ -568,7 +575,7 @@
               "id" : "210",
               "instanceId" : 1,
               "properties" : {
-                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.e51896f8-a336-4397-8385-cc7fd5c25c22"
+                "structurizr.dsl.identifier" : "prod.primary.az.cluster.services.fb3ed688-e7c9-4eff-8cd8-d272bc9075fc"
               },
               "relationships" : [ {
                 "description" : "Wysyła pilne alerty",
@@ -680,6 +687,7 @@
           }, {
             "containerId" : "32",
             "deploymentGroups" : [ "Region podstawowy" ],
+            "description" : "Wymiana danych z systemami zewnętrznymi.",
             "environment" : "Produkcja",
             "id" : "183",
             "instanceId" : 1,
@@ -706,8 +714,8 @@
               "sourceId" : "183"
             }, {
               "description" : "Przesyła zlecenia, odbiera wyniki",
-              "destinationId" : "246",
-              "id" : "247",
+              "destinationId" : "253",
+              "id" : "254",
               "linkedRelationshipId" : "136",
               "sourceId" : "183"
             } ],
@@ -774,13 +782,13 @@
           "relationships" : [ {
             "description" : "Replikuje dane",
             "destinationId" : "239",
-            "id" : "260",
+            "id" : "265",
             "sourceId" : "214",
             "tags" : "Relationship,Infrastruktura"
           }, {
             "description" : "Kopia zapasowa",
             "destinationId" : "241",
-            "id" : "262",
+            "id" : "267",
             "sourceId" : "214",
             "tags" : "Relationship,Infrastruktura"
           } ],
@@ -808,7 +816,7 @@
           "relationships" : [ {
             "description" : "Replikuje obiekty",
             "destinationId" : "240",
-            "id" : "261",
+            "id" : "266",
             "sourceId" : "223",
             "tags" : "Relationship,Infrastruktura"
           } ],
@@ -831,7 +839,7 @@
           "id" : "228",
           "instanceId" : 1,
           "properties" : {
-            "structurizr.dsl.identifier" : "prod.primary.dwNode.b31c0107-36ef-44b1-a1e8-7a83d3913077"
+            "structurizr.dsl.identifier" : "prod.primary.dwNode.9e21f5d2-4e8b-4136-8635-c603a1c6062f"
           },
           "tags" : "Container Instance"
         } ],
@@ -857,7 +865,7 @@
           "relationships" : [ {
             "description" : "Kopia zapasowa",
             "destinationId" : "241",
-            "id" : "259",
+            "id" : "264",
             "sourceId" : "232",
             "tags" : "Relationship,Infrastruktura"
           } ],
@@ -908,32 +916,25 @@
         "relationships" : [ {
           "description" : "Kieruje ruch",
           "destinationId" : "177",
-          "id" : "255",
+          "id" : "260",
           "sourceId" : "169",
           "tags" : "Relationship,Infrastruktura"
         }, {
           "description" : "Przełącza ruch po awarii regionu",
           "destinationId" : "238",
-          "id" : "263",
+          "id" : "268",
           "sourceId" : "169",
           "tags" : "Relationship,Infrastruktura"
         } ],
         "tags" : "Element,Infrastructure Node"
       }, {
-        "description" : "Szyfrowane połączenia z placówkami.",
+        "description" : "Tunele VPN z placówek.",
         "environment" : "Produkcja",
         "id" : "174",
         "name" : "Brama VPN",
         "properties" : {
           "structurizr.dsl.identifier" : "prod.primary.vpnHub"
         },
-        "relationships" : [ {
-          "description" : "Przekazuje komunikaty placówki",
-          "destinationId" : "183",
-          "id" : "265",
-          "sourceId" : "174",
-          "tags" : "Relationship,Infrastruktura"
-        } ],
         "tags" : "Element,Infrastructure Node"
       } ],
       "instances" : "1",
@@ -990,86 +991,168 @@
       },
       "tags" : "Element,Deployment Node"
     }, {
-      "children" : [ {
-        "description" : "Pozostają poza SOZ (FR-INT-01..03).",
-        "environment" : "Produkcja",
-        "id" : "243",
-        "instances" : "1",
-        "name" : "Systemy placówki",
-        "properties" : {
-          "structurizr.dsl.identifier" : "prod.facility.hospitalSystems"
-        },
-        "softwareSystemInstances" : [ {
-          "deploymentGroups" : [ "Region podstawowy" ],
-          "environment" : "Produkcja",
-          "id" : "244",
-          "instanceId" : 1,
-          "properties" : {
-            "structurizr.dsl.identifier" : "prod.facility.hospitalSystems.fdc7cbac-9c0f-44d0-9858-e1c672c49962"
-          },
-          "relationships" : [ {
-            "description" : "Przesyła pobyty, dokumenty i obrazy",
-            "destinationId" : "183",
-            "id" : "245",
-            "linkedRelationshipId" : "134",
-            "sourceId" : "244"
-          } ],
-          "softwareSystemId" : "4",
-          "tags" : "Software System Instance"
-        }, {
-          "deploymentGroups" : [ "Region podstawowy" ],
-          "environment" : "Produkcja",
-          "id" : "246",
-          "instanceId" : 1,
-          "properties" : {
-            "structurizr.dsl.identifier" : "prod.facility.hospitalSystems.4116587d-6f3d-4b44-a8c8-adbc2e7bed5a"
-          },
-          "softwareSystemId" : "5",
-          "tags" : "Software System Instance"
-        } ],
-        "tags" : "Element,Deployment Node"
-      } ],
-      "description" : "Każdy z 5 szpitali i 20 przychodni.",
+      "description" : "Każdy z 5 szpitali sieci.",
       "environment" : "Produkcja",
       "id" : "242",
       "infrastructureNodes" : [ {
-        "description" : "Lista wizyt i dane pacjentów na bieżący dzień przy braku łączności (NFR-DOS-06).",
+        "description" : "Dwa łącza od różnych operatorów.",
         "environment" : "Produkcja",
-        "id" : "248",
-        "name" : "Węzeł awaryjny",
+        "id" : "243",
+        "name" : "Router VPN ×2",
         "properties" : {
-          "structurizr.dsl.identifier" : "prod.facility.edgeNode"
-        },
-        "tags" : "Element,Infrastructure Node"
-      }, {
-        "description" : "Szyfrowany tunel do chmury.",
-        "environment" : "Produkcja",
-        "id" : "249",
-        "name" : "Router VPN",
-        "properties" : {
-          "structurizr.dsl.identifier" : "prod.facility.facilityVpn"
+          "structurizr.dsl.identifier" : "prod.hospital.vpn"
         },
         "relationships" : [ {
           "description" : "Tunel VPN",
           "destinationId" : "174",
-          "id" : "264",
-          "sourceId" : "249",
+          "id" : "269",
+          "sourceId" : "243",
+          "tags" : "Relationship,Infrastruktura"
+        } ],
+        "tags" : "Element,Infrastructure Node"
+      }, {
+        "description" : "Szyfrowana kopia planu dnia (NFR-DOS-06).",
+        "environment" : "Produkcja",
+        "id" : "244",
+        "name" : "Węzeł awaryjny",
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.hospital.edgeNode"
+        },
+        "tags" : "Element,Infrastructure Node"
+      }, {
+        "description" : "Panele lekarza i administracji.",
+        "environment" : "Produkcja",
+        "id" : "245",
+        "name" : "Stanowiska personelu",
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.hospital.workstations"
+        },
+        "relationships" : [ {
+          "description" : "Korzysta z paneli przez tunel VPN",
+          "destinationId" : "243",
+          "id" : "271",
+          "sourceId" : "245",
+          "tags" : "Relationship,Infrastruktura"
+        }, {
+          "description" : "Odczytuje plan dnia przy braku łączności",
+          "destinationId" : "244",
+          "id" : "272",
+          "sourceId" : "245",
           "tags" : "Relationship,Infrastruktura"
         } ],
         "tags" : "Element,Infrastructure Node"
       } ],
-      "instances" : "25",
-      "name" : "Placówka",
+      "instances" : "5",
+      "name" : "Szpital",
       "properties" : {
-        "structurizr.dsl.identifier" : "prod.facility"
+        "structurizr.dsl.identifier" : "prod.hospital"
+      },
+      "softwareSystemInstances" : [ {
+        "deploymentGroups" : [ "Region podstawowy" ],
+        "description" : "HIS, PACS i LIS szpitala.",
+        "environment" : "Produkcja",
+        "id" : "246",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.hospital.hisInst"
+        },
+        "relationships" : [ {
+          "description" : "Przesyła pobyty, dokumenty i obrazy",
+          "destinationId" : "183",
+          "id" : "247",
+          "linkedRelationshipId" : "134",
+          "sourceId" : "246"
+        } ],
+        "softwareSystemId" : "4",
+        "tags" : "Software System Instance"
+      } ],
+      "tags" : "Element,Deployment Node,"
+    }, {
+      "description" : "Każda z 20 przychodni sieci.",
+      "environment" : "Produkcja",
+      "id" : "248",
+      "infrastructureNodes" : [ {
+        "description" : "Tunel do chmury.",
+        "environment" : "Produkcja",
+        "id" : "249",
+        "name" : "Router VPN",
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.clinic.vpn"
+        },
+        "relationships" : [ {
+          "description" : "Tunel VPN",
+          "destinationId" : "174",
+          "id" : "270",
+          "sourceId" : "249",
+          "tags" : "Relationship,Infrastruktura"
+        } ],
+        "tags" : "Element,Infrastructure Node"
+      }, {
+        "description" : "Szyfrowana kopia planu dnia (NFR-DOS-06).",
+        "environment" : "Produkcja",
+        "id" : "250",
+        "name" : "Węzeł awaryjny",
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.clinic.edgeNode"
+        },
+        "tags" : "Element,Infrastructure Node"
+      }, {
+        "description" : "Panele lekarza i administracji.",
+        "environment" : "Produkcja",
+        "id" : "251",
+        "name" : "Stanowiska personelu",
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.clinic.workstations"
+        },
+        "relationships" : [ {
+          "description" : "Korzysta z paneli przez tunel VPN",
+          "destinationId" : "249",
+          "id" : "273",
+          "sourceId" : "251",
+          "tags" : "Relationship,Infrastruktura"
+        }, {
+          "description" : "Odczytuje plan dnia przy braku łączności",
+          "destinationId" : "250",
+          "id" : "274",
+          "sourceId" : "251",
+          "tags" : "Relationship,Infrastruktura"
+        } ],
+        "tags" : "Element,Infrastructure Node"
+      } ],
+      "instances" : "20",
+      "name" : "Przychodnia",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prod.clinic"
       },
       "tags" : "Element,Deployment Node,"
+    }, {
+      "description" : "Poza siecią placówek SOZ (FR-INT-02).",
+      "environment" : "Produkcja",
+      "id" : "252",
+      "instances" : "1",
+      "name" : "Laboratoria zewnętrzne",
+      "properties" : {
+        "structurizr.dsl.identifier" : "prod.labs"
+      },
+      "softwareSystemInstances" : [ {
+        "deploymentGroups" : [ "Region podstawowy" ],
+        "description" : "Zlecenia i wyniki badań.",
+        "environment" : "Produkcja",
+        "id" : "253",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "prod.labs.lisInst"
+        },
+        "softwareSystemId" : "5",
+        "tags" : "Software System Instance"
+      } ],
+      "tags" : "Element,Deployment Node"
     }, {
       "containerInstances" : [ {
         "containerId" : "14",
         "deploymentGroups" : [ "Region podstawowy" ],
         "environment" : "Produkcja",
-        "id" : "252",
+        "id" : "257",
         "instanceId" : 1,
         "properties" : {
           "structurizr.dsl.identifier" : "prod.users.mobileInst"
@@ -1077,31 +1160,31 @@
         "relationships" : [ {
           "description" : "Wywołuje API",
           "destinationId" : "177",
-          "id" : "253",
+          "id" : "258",
           "linkedRelationshipId" : "89",
-          "sourceId" : "252"
+          "sourceId" : "257"
         }, {
           "description" : "Łączy wideo i czat",
           "destinationId" : "193",
-          "id" : "254",
+          "id" : "259",
           "linkedRelationshipId" : "100",
-          "sourceId" : "252"
+          "sourceId" : "257"
         }, {
           "description" : "Wywołuje API",
           "destinationId" : "169",
-          "id" : "258",
-          "sourceId" : "252",
+          "id" : "263",
+          "sourceId" : "257",
           "tags" : "Relationship,Infrastruktura"
         } ],
         "tags" : "Container Instance"
       } ],
       "description" : "Komputery i telefony pacjentów oraz personelu.",
       "environment" : "Produkcja",
-      "id" : "250",
+      "id" : "255",
       "infrastructureNodes" : [ {
         "description" : "Uruchamia portal pacjenta i panele.",
         "environment" : "Produkcja",
-        "id" : "251",
+        "id" : "256",
         "name" : "Przeglądarka internetowa",
         "properties" : {
           "structurizr.dsl.identifier" : "prod.users.browser"
@@ -1109,14 +1192,14 @@
         "relationships" : [ {
           "description" : "Pobiera aplikacje webowe",
           "destinationId" : "170",
-          "id" : "256",
-          "sourceId" : "251",
+          "id" : "261",
+          "sourceId" : "256",
           "tags" : "Relationship,Infrastruktura"
         }, {
           "description" : "Wywołuje API",
           "destinationId" : "169",
-          "id" : "257",
-          "sourceId" : "251",
+          "id" : "262",
+          "sourceId" : "256",
           "tags" : "Relationship,Infrastruktura"
         } ],
         "tags" : "Element,Infrastructure Node"
@@ -1651,7 +1734,7 @@
           "sourceId" : "17",
           "tags" : "Relationship,Szczegół"
         }, {
-          "description" : "Weryfikuje eWUŚ i e-skierowanie, synchronizuje terminy z CeR",
+          "description" : "Weryfikuje eWUŚ i e-skierowanie, przekazuje terminy do CeR",
           "destinationId" : "32",
           "id" : "111",
           "sourceId" : "17",
@@ -2113,7 +2196,7 @@
   },
   "name" : "System Opieki Zdrowotnej (SOZ)",
   "properties" : {
-    "structurizr.inspection.error" : "209",
+    "structurizr.inspection.error" : "219",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
     "structurizr.inspection.warning" : "0"
@@ -2286,7 +2369,7 @@
       } ]
     } ],
     "configuration" : {
-      "lastSavedView" : "02a-kontenery-pacjent",
+      "lastSavedView" : "04b-wdrozenie-placowka",
       "properties" : {
         "structurizr.metadata" : "false"
       },
@@ -3317,15 +3400,15 @@
         "x" : 725,
         "y" : 4631
       }, {
-        "id" : "250",
+        "id" : "255",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "251",
+        "id" : "256",
         "x" : 3185,
         "y" : 4632
       }, {
-        "id" : "252",
+        "id" : "257",
         "x" : 2705,
         "y" : 4412
       } ],
@@ -3344,7 +3427,7 @@
           "y" : 1227
         } ]
       }, {
-        "id" : "255",
+        "id" : "260",
         "position" : 80,
         "vertices" : [ {
           "x" : 2630,
@@ -3354,24 +3437,24 @@
           "y" : 2797
         } ]
       }, {
-        "id" : "256",
+        "id" : "261",
         "position" : 85,
         "vertices" : [ {
           "x" : 3634,
           "y" : 3960
         } ]
       }, {
-        "id" : "257",
+        "id" : "262",
         "position" : 50,
         "vertices" : [ {
           "x" : 3225,
           "y" : 4107
         } ]
       }, {
-        "id" : "258",
+        "id" : "263",
         "position" : 35
       }, {
-        "id" : "259",
+        "id" : "264",
         "position" : 25,
         "vertices" : [ {
           "x" : 1019,
@@ -3390,39 +3473,32 @@
           "y" : 4532
         } ]
       }, {
-        "id" : "260",
+        "id" : "265",
         "position" : 80,
         "vertices" : [ {
           "x" : 400,
           "y" : 4457
         } ]
       }, {
-        "id" : "261",
+        "id" : "266",
         "position" : 75,
         "vertices" : [ {
           "x" : 1470,
           "y" : 4412
         } ]
       }, {
-        "id" : "262",
+        "id" : "267",
         "position" : 70
       }, {
-        "id" : "263",
+        "id" : "268",
         "position" : 80
-      }, {
-        "id" : "265",
-        "position" : 15,
-        "vertices" : [ {
-          "x" : 2260,
-          "y" : 2852
-        } ]
       } ],
       "softwareSystemId" : "12"
     }, {
-      "description" : "Wdrożenie - placówka i jej połączenie z chmurą.",
+      "description" : "Wdrożenie - szpitale i przychodnie, ich połączenie z chmurą i laboratoria zewnętrzne.",
       "dimensions" : {
-        "height" : 3187,
-        "width" : 4730
+        "height" : 3763,
+        "width" : 4476
       },
       "elements" : [ {
         "id" : "168",
@@ -3430,8 +3506,8 @@
         "y" : 0
       }, {
         "id" : "174",
-        "x" : 2610,
-        "y" : 920
+        "x" : 1405,
+        "y" : 1734
       }, {
         "id" : "175",
         "x" : 0,
@@ -3442,74 +3518,118 @@
         "y" : 0
       }, {
         "id" : "183",
-        "x" : 2545,
-        "y" : 1604
+        "x" : 2020,
+        "y" : 2409
       }, {
         "id" : "186",
         "x" : 0,
         "y" : 0
       }, {
         "id" : "187",
-        "x" : 1140,
-        "y" : 1589
+        "x" : 399,
+        "y" : 2418
       }, {
         "id" : "242",
         "x" : 0,
         "y" : 0
       }, {
         "id" : "243",
+        "x" : 2420,
+        "y" : 239
+      }, {
+        "id" : "244",
+        "x" : 2440,
+        "y" : 1079
+      }, {
+        "id" : "245",
+        "x" : 3625,
+        "y" : 259
+      }, {
+        "id" : "246",
+        "x" : 3275,
+        "y" : 839
+      }, {
+        "id" : "248",
         "x" : 0,
         "y" : 0
       }, {
-        "id" : "244",
-        "x" : 3530,
-        "y" : 565
-      }, {
-        "id" : "246",
-        "x" : 3526,
-        "y" : 1995
-      }, {
-        "id" : "248",
-        "x" : 250,
-        "y" : 940
-      }, {
         "id" : "249",
-        "x" : 2615,
-        "y" : 240
+        "x" : 1520,
+        "y" : 324
+      }, {
+        "id" : "250",
+        "x" : 265,
+        "y" : 1084
+      }, {
+        "id" : "251",
+        "x" : 270,
+        "y" : 324
+      }, {
+        "id" : "252",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "253",
+        "x" : 3370,
+        "y" : 2725
       } ],
       "environment" : "Produkcja",
       "key" : "04b-wdrozenie-placowka",
       "name" : "Deployment View: System Opieki Zdrowotnej (SOZ) - Produkcja",
       "order" : 7,
       "relationships" : [ {
-        "id" : "190"
-      }, {
-        "id" : "191"
-      }, {
-        "id" : "245",
-        "position" : 35,
+        "id" : "190",
         "vertices" : [ {
-          "x" : 3980,
-          "y" : 1475
+          "x" : 1550,
+          "y" : 2539
+        } ]
+      }, {
+        "id" : "191",
+        "vertices" : [ {
+          "x" : 1555,
+          "y" : 2924
         } ]
       }, {
         "id" : "247",
-        "position" : 80,
+        "position" : 35
+      }, {
+        "id" : "254",
+        "position" : 55,
         "vertices" : [ {
-          "x" : 3980,
-          "y" : 1829
+          "x" : 2540,
+          "y" : 3045
         } ]
       }, {
-        "id" : "264"
+        "id" : "269"
       }, {
-        "id" : "265"
+        "id" : "270"
       }, {
-        "id" : "266",
+        "id" : "271"
+      }, {
+        "id" : "272",
+        "vertices" : [ {
+          "x" : 3080,
+          "y" : 799
+        } ]
+      }, {
+        "id" : "273",
+        "position" : 45
+      }, {
+        "id" : "274",
+        "position" : 45
+      }, {
+        "id" : "275",
         "position" : 25,
         "vertices" : [ {
-          "x" : 1500,
-          "y" : 1130
+          "x" : 1280,
+          "y" : 2224
+        }, {
+          "x" : 2315,
+          "y" : 2224
         } ]
+      }, {
+        "id" : "276",
+        "position" : 25
       } ],
       "softwareSystemId" : "12"
     } ],

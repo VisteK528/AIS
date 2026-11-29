@@ -60,7 +60,7 @@ soz.integration -> soz.eventQueue "Wymienia komunikaty"
 soz.appointments -> soz.billing "Zleca płatność i zwrot" {
     tags "Szczegół"
 }
-soz.appointments -> soz.integration "Weryfikuje eWUŚ i e-skierowanie, synchronizuje terminy z CeR" {
+soz.appointments -> soz.integration "Weryfikuje eWUŚ i e-skierowanie, przekazuje terminy do CeR" {
     tags "Szczegół"
 }
 soz.integration -> soz.appointments "Przekazuje rezerwacje z CeR" {

@@ -40,12 +40,12 @@ component soz.appointments "03-komponenty-wizyty" "C4 poziom 3 - komponenty usł
 
 deployment soz prod "04a-wdrozenie-chmura" "Wdrożenie - urządzenia użytkowników, region podstawowy z dwiema strefami dostępności i region zapasowy w EOG." {
     include prod.users prod.primary prod.dr
-    exclude prod.facility
+    exclude prod.hospital prod.clinic prod.labs
     exclude "relationship.tag!=Infrastruktura"
 }
 
-deployment soz prod "04b-wdrozenie-placowka" "Wdrożenie - placówka i jej połączenie z chmurą." {
-    include prod.facility
+deployment soz prod "04b-wdrozenie-placowka" "Wdrożenie - szpitale i przychodnie, ich połączenie z chmurą i laboratoria zewnętrzne." {
+    include prod.hospital prod.clinic prod.labs
     include prod.primary.vpnHub prod.primary.az.cluster.intInst prod.primary.az.cluster.services.apptInst
 }
 
