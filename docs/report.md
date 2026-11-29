@@ -373,23 +373,23 @@ Celem szacunku jest ustalenie rzędu wielkości ruchu, danych i zasobów, aby do
 | Lekarze                                             | 1050 (300 w przychodniach, 750 w szpitalach)                                                                                  |
 | Pielęgniarki i położne                              | 2300 (ok. 2000 w szpitalach, czyli ok. 1 etat na łóżko przy pracy zmianowej, i 300 w przychodniach, po ok. 15 na przychodnię) |
 | Pozostały personel z kontem                         | 1650 (rejestracja i sekretariaty medyczne 800, diagnostyka laboratoryjna i obrazowa 450, administracja, analitycy i IT 400)   |
-| Konta personelu (razem)                             | **5000**                                                                                                                      |
+| Konta personelu (razem)                             | 5000                                                                                                                      |
 | Pacjenci (wszyscy z kontem w portalu lub aplikacji) | 500 000, w tym 250 000 korzystających ze świadczeń w ciągu roku (ok. 7 wizyt rocznie na pacjenta)                             |
 | Aktywni użytkownicy portalu                         | 10 000 dziennie (2% kont)                                                                                                     |
 | Wizyty ambulatoryjne                                | 15 dziennie na lekarza w przychodni, 500 dziennie na szpital (poradnie przyszpitalne)                                         |
 | Telemedycyna                                        | 25% wizyt ambulatoryjnych                                                                                                     |
 | Dni pracy ambulatorium                              | 250 w roku (szpitale, SOR i diagnostyka obrazowa działają 365 dni)                                                            |
-| Wzrost wolumenu                                     | 15% rocznie, czyli ok. 2× w 5 lat, zgodnie z NFR-SKA-05                                                                       |
+| Wzrost wolumenu                                     | 15% rocznie, czyli ok. 2 raza w 5 lat, zgodnie z NFR-SKA-05                                                                       |
 | Retencja                                            | Wymagana retencja dokumentacji to 20 lat (NFR-ZGO-02)                                  |
 
 Zakładamy, że każdy pacjent sieci ma konto w portalu lub aplikacji (FR-IAM-01), więc liczba kont jest równa liczbie pacjentów w kartotece (FR-DOK-02). Dziennie loguje się ok. 10 000 pacjentów, co odpowiada skali dziennych kontaktów z placówkami: ok. 7000 wizyt, w tym ok. 1750 teleporad, do tego odbiór wyników i umawianie kolejnych wizyt.
 
 #### 1.4.2. Wolumen dzienny
 
-- **Wizyty ambulatoryjne**: 20 × 15 × 15 = 4500 w przychodniach i 5 × 500 = 2500 w szpitalach, razem 7000 w dniu roboczym, czyli 7000 × 250 = 1,75 mln rocznie.
-- **Szpital**: 2000 × 0,8 = 1600 zajętych łóżek, przyjęcia to 1600 / 5 = 320 dziennie. SOR to około 750 zgłoszeń dziennie (150 na szpital).
-- **Telemedycyna**: 25% z 7000 wizyt to ok. 1750 konsultacji dziennie po 20 minut. W godzinie szczytu (15% dziennego ruchu) odbywa się ok. 260 konsultacji, czyli 260 × 20/60 ≈ 90 równoległych sesji wideo. Z zapasem ×3 projektujemy na 300 sesji.
-- **Laboratoria**: 0,5 zlecenia na wizytę (3500 w dniu roboczym) plus 3 zlecenia dziennie na pacjenta hospitalizowanego (1600 × 3 = 4800, codziennie) daje do 8300 zleceń dziennie. W skali roku to 3500 × 250 + 4800 × 365 ≈ 2,6 mln zleceń. Przy 8 wynikach na zlecenie daje to około 65 000 wyników w dniu roboczym.
+- **Wizyty ambulatoryjne**: 20 * 15 * 15 = 4500 w przychodniach i 5 * 500 = 2500 w szpitalach, razem 7000 w dniu roboczym, czyli 7000 * 250 = 1,75 mln rocznie.
+- **Szpital**: 2000 * 0,8 = 1600 zajętych łóżek, przyjęcia to 1600 / 5 = 320 dziennie. SOR to około 750 zgłoszeń dziennie (150 na szpital).
+- **Telemedycyna**: 25% z 7000 wizyt to ok. 1750 konsultacji dziennie po 20 minut. W godzinie szczytu (15% dziennego ruchu) odbywa się ok. 260 konsultacji, czyli 260 * 20/60 ≈ 90 równoległych sesji wideo. Z zapasem trzykrotnym projektujemy na 300 sesji.
+- **Laboratoria**: 0,5 zlecenia na wizytę (3500 w dniu roboczym) plus 3 zlecenia dziennie na pacjenta hospitalizowanego (1600 * 3 = 4800, codziennie) daje do 8300 zleceń dziennie. W skali roku to 3500 * 250 + 4800 * 365 ≈ 2,6 mln zleceń. Przy 8 wynikach na zlecenie daje to około 65 000 wyników w dniu roboczym.
 - **Obrazowanie**: około 15% z ok. 8100 kontaktów dziennie (7000 wizyt, 320 przyjęć, 750 zgłoszeń SOR), czyli około 1200 badań dziennie. Szacunek jest celowo zawyżony: teleporady nie generują badań obrazowych, ale pacjenci hospitalizowani i SOR mają ich więcej niż jedno na kontakt.
 
 #### 1.4.3. Ruch
@@ -397,13 +397,13 @@ Zakładamy, że każdy pacjent sieci ma konto w portalu lub aplikacji (FR-IAM-01
 | Źródło          | Obliczenie                                                                                                  | RPS w szczycie |
 | --------------- | ----------------------------------------------------------------------------------------------------------- | -------------- |
 | Personel        | W szczycie (dzienna zmiana w dzień roboczy) pracuje ok. 50% z 5000 kont, czyli 2500 osób, 1 żądanie na 10 s | 250            |
-| Portal pacjenta | 1500 użytkowników w godzinie szczytu (15% z 10 000), 20 żądań na sesję, skoki ×3                            | 25             |
+| Portal pacjenta | 1500 użytkowników w godzinie szczytu (15% z 10 000), 20 żądań na sesję, skoki razy 3                            | 25             |
 | Integracje      | HIS, LIS, PACS, P1, weryfikacja uprawnień w NFZ                                                             | 30             |
 | **Razem**       |                                                                                                             | **305**        |
 
 Szpitale pracują w systemie zmianowym, więc w szczycie z systemu korzysta mniej więcej połowa personelu, a nie cały.
 
-Zgodnie z NFR-SKA-01 przyjmujemy, że szczyt to ok. 3× średniego obciążenia. Średnio jest to więc ok. 100 RPS, czyli ok. **9 mln żądań na dobę**. Z zapasem ×2,5 względem szczytu projektujemy na około **750 RPS**.
+Zgodnie z NFR-SKA-01 przyjmujemy, że szczyt to ok. 3-krotność średniego obciążenia. Średnio jest to więc ok. 100 RPS, czyli ok. **9 mln żądań na dobę**. Z zapasem 2,5-krotności względem szczytu projektujemy na około **750 RPS**.
 
 Proporcja odczytu do zapisu to 90/10, czyli ok. 30 zapisów na sekundę w szczycie. Przy 3 zapytaniach do bazy na żądanie daje to ok. 900 zapytań na sekundę w szczycie i ok. 2300 przy obciążeniu projektowym. Odczyty obsługują repliki, a primary przyjmuje ok. 10% ruchu. To nadal mieści się w jednym klastrze relacyjnej bazy danych z replikami odczytu.
 
@@ -411,14 +411,14 @@ Proporcja odczytu do zapisu to 90/10, czyli ok. 30 zapisów na sekundę w szczyc
 
 **Dokumentacja:**
 - Wizyty: 1,75 mln rocznie, jedna wizyta zostawia ok. 50 KB tekstu i danych, czyli ok. 88 GB rocznie.
-- Pobyty szpitalne: 320 × 365 = 117 000 rocznie, każdy około 2 MB (więcej dokumentów niż przy wizycie), czyli 234 GB rocznie.
+- Pobyty szpitalne: 320 * 365 = 117 000 rocznie, każdy około 2 MB (więcej dokumentów niż przy wizycie), czyli 234 GB rocznie.
 - Razem około 320 GB rocznie.
 
-**Wyniki laboratoryjne:** 2,6 mln zleceń rocznie × 100 KB (wynik razem z dokumentem PDF) ≈ 260 GB rocznie.
+**Wyniki laboratoryjne:** 2,6 mln zleceń rocznie * 100 KB (wynik razem z dokumentem PDF) ≈ 260 GB rocznie.
 
 **Log audytowy:** zapisujemy każdy dostęp do danych pacjenta (kto, kiedy, co, FR-IAM-06). Połowa z ok. 9 mln żądań dziennie dotyczy danych pacjenta, czyli ok. 4,5 mln wpisów po 500 B, co daje ok. 2,25 GB dziennie i ok. 820 GB rocznie.
 
-**Obrazy:** 1200 badań dziennie × średnio 65 MB = 78 GB dziennie (około 80 GB). 65 MB to uśredniony rozmiar badania ze wszystkich rodzajów, od RTG po TK i MRI. Diagnostyka obrazowa działa codziennie, więc × 365 daje ok. 29 TB rocznie (przed kompresją).
+**Obrazy:** 1200 badań dziennie * średnio 65 MB = 78 GB dziennie (około 80 GB). 65 MB to uśredniony rozmiar badania ze wszystkich rodzajów, od RTG po TK i MRI. Diagnostyka obrazowa działa codziennie, więc pomnożone przez 365 daje ok. 29 TB rocznie (przed kompresją).
 
 | Dane                         | Wolumen roczny | Gdzie przechowywane                                |
 | ---------------------------- | -------------- | -------------------------------------------------- |
@@ -431,15 +431,15 @@ Proporcja odczytu do zapisu to 90/10, czyli ok. 30 zapisów na sekundę w szczyc
 
 **Log audytowy** to ok. 0,8 TB rocznie, czyli ok. 5,5 TB w 5 lat z uwzględnieniem wzrostu. Jest przechowywany poza bazą transakcyjną, w magazynie z blokadą modyfikacji (WORM, NFR-BEZ-08), z kopią w regionie zapasowym.
 
-**Obrazy** to ponad 95% wszystkich danych. W 5 lat, przy wzroście 15% rocznie, powstaje 29 × 6,7 ≈ 195 TB. Po kompresji bezstratnej (2:1) jest to ok. 100 TB, a z kopią DR ok. 200 TB.
+**Obrazy** to ponad 95% wszystkich danych. W 5 lat, przy wzroście 15% rocznie, powstaje 29 * 6,7 ≈ 195 TB. Po kompresji bezstratnej (2:1) jest to ok. 100 TB, a z kopią DR ok. 200 TB.
 
-**Hurtownia danych** przechowuje dane pseudonimizowane (NFR-ZGO-06) w postaci zdenormalizowanej, co daje ok. 2× dane źródłowe bez logu audytowego. Jest to ok. 1,2 TB rocznie, czyli ok. 8 TB w 5 lat. Przyjmujemy 10 TB z zapasem.
+**Hurtownia danych** przechowuje dane pseudonimizowane (NFR-ZGO-06) w postaci zdenormalizowanej, co daje ok. dwukrotność danych źródłowych bez logu audytowego. Jest to ok. 1,2 TB rocznie, czyli ok. 8 TB w 5 lat. Przyjmujemy 10 TB z zapasem.
 
-**Pozostałe:** nagrań telekonsultacji nie przechowujemy. Logi techniczne to ok. 1 KB na żądanie × 9 mln żądań ≈ 10 GB dziennie, przechowywane przez 30 dni, czyli ok. 300 GB.
+**Pozostałe:** nagrań telekonsultacji nie przechowujemy. Logi techniczne to ok. 1 KB na żądanie * 9 mln żądań ≈ 10 GB dziennie, przechowywane przez 30 dni, czyli ok. 300 GB.
 
 #### 1.4.5. Wpływ wymaganej retencji (NFR-ZGO-02)
 
-Szacunek bazowy przyjmuje horyzont 5 lat. Ustawa o prawach pacjenta wymaga jednak przechowywania dokumentacji co do zasady przez 20 lat. Poniżej przedstawiono szacunek przy założeniu, że wolumen rośnie o 15% rocznie przez pierwsze 5 lat, osiągając poziom 2× (NFR-SKA-05), a potem pozostaje stały:
+Szacunek bazowy przyjmuje horyzont 5 lat. Ustawa o prawach pacjenta wymaga jednak przechowywania dokumentacji co do zasady przez 20 lat. Poniżej przedstawiono szacunek przy założeniu, że wolumen rośnie o 15% rocznie przez pierwsze 5 lat, osiągając poziom dwukrtonie większy (NFR-SKA-05), a potem pozostaje stały:
 
 | Horyzont | Baza transakcyjna (1 kopia, z indeksami) | Log audytowy | Obrazy po kompresji | Obrazy z kopią DR |
 | -------- | ---------------------------------------- | ------------ | ------------------- | ----------------- |
@@ -456,8 +456,8 @@ Wnioski z tego szacunku:
 
 Ruch przechodzi przez internet i łącza placówek do regionu chmury.
 
-- **Wideo**: 90 sesji × 2 strumienie × 1,5 Mbps = 270 Mbps w rzeczywistym szczycie. Przy projektowanych 300 sesjach jest to ok. 900 Mbps.
-- **Obrazowanie**: 80 GB dziennie w oknie 8 godzin to ok. 22 Mbps zapisu. Odczyt to około 2 razy więcej, a szczyt ×5, więc razem około 330 Mbps.
+- **Wideo**: 90 sesji * 2 strumienie * 1,5 Mbps = 270 Mbps w rzeczywistym szczycie. Przy projektowanych 300 sesjach jest to ok. 900 Mbps.
+- **Obrazowanie**: 80 GB dziennie w oknie 8 godzin to ok. 22 Mbps zapisu. Odczyt to około 2 razy więcej, a szczyt 5 razy więcej, więc razem około 330 Mbps.
 - **Łącznie** ok. 600 Mbps w rzeczywistym szczycie i ok. 1,2 Gbps przy obciążeniu projektowym. Przepustowość wejścia i wyjścia platformy planujemy więc na co najmniej 2 Gbps.
 
 Telemedycyna dominuje w ruchu sieciowym, dlatego serwery mediów skalujemy niezależnie od reszty systemu.
@@ -469,7 +469,7 @@ Telemedycyna dominuje w ruchu sieciowym, dlatego serwery mediów skalujemy nieza
 | API                | 100-150 RPS na instancję (4 vCPU), czyli ok. 6 instancji na 750 RPS. Po 6 w każdej z 2 stref dostępności (NFR-NIE-01) daje to 12 instancji                                          |
 | Baza danych        | Relacyjna baza danych, 1 primary i 2 repliki, 8-16 vCPU, 64 GB RAM, 8 TB dysku na węzeł                                                                                             |
 | Log audytowy       | magazyn append-only z blokadą WORM, ok. 6 TB w 5 lat (plus kopia DR)                                                                                                                |
-| Telemedycyna       | 300 sesji × 2 uczestników = 600 uczestników, po 150 na instancję serwera mediów, czyli 4 instancje i 1 zapasowa                                                                     |
+| Telemedycyna       | 300 sesji * 2 uczestników = 600 uczestników, po 150 na instancję serwera mediów, czyli 4 instancje i 1 zapasowa                                                                     |
 | Obrazy             | ok. 200 TB w magazynie obiektowym (horyzont 5 lat, z kopią DR), z warstwą gorącą i zimną                                                                                            |
 | Hurtownia danych   | 8 vCPU, 32-64 GB RAM, 10 TB                                                                                                                                                         |
 | Kolejka integracji | 3 węzły, ok. 1 mln komunikatów dziennie (ok. 0,15 mln z integracji zewnętrznych i ok. 0,9 mln zdarzeń domenowych), czyli średnio ok. 12, a w szczycie ok. 40 komunikatów na sekundę |
