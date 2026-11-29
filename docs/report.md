@@ -8,7 +8,6 @@
     - [1.1.3. Administracja szpitali i przychodni](#113-administracja-szpitali-i-przychodni)
     - [1.1.4. Organy regulacyjne i instytucje nadzorujące](#114-organy-regulacyjne-i-instytucje-nadzorujące)
   - [1.2. Wymagania funkcjonalne (FR)](#12-wymagania-funkcjonalne-fr)
-    - [Aktorzy i obszary wymagań](#aktorzy-i-obszary-wymagań)
     - [1.2.1. Wizyty (FR-WIZ)](#121-wizyty-fr-wiz)
     - [1.2.2. Telekonsultacje (FR-TEL)](#122-telekonsultacje-fr-tel)
     - [1.2.3. Dokumentacja medyczna (FR-DOK)](#123-dokumentacja-medyczna-fr-dok)
@@ -18,8 +17,6 @@
     - [1.2.7. Analityka i raportowanie (FR-ANA)](#127-analityka-i-raportowanie-fr-ana)
     - [1.2.8. Tożsamość, uprawnienia, zgody, audyt (FR-IAM)](#128-tożsamość-uprawnienia-zgody-audyt-fr-iam)
   - [1.3. Wymagania niefunkcjonalne (NFR)](#13-wymagania-niefunkcjonalne-nfr)
-    - [Obszary wymagań](#obszary-wymagań)
-    - [Klasy usług](#klasy-usług)
     - [1.3.1. Dostępność (NFR-DOS)](#131-dostępność-nfr-dos)
     - [1.3.2. Wydajność i opóźnienia (NFR-WYD)](#132-wydajność-i-opóźnienia-nfr-wyd)
     - [1.3.3. Skalowalność (NFR-SKA)](#133-skalowalność-nfr-ska)
@@ -37,14 +34,11 @@
     - [1.4.5. Wpływ wymaganej retencji (NFR-ZGO-02)](#145-wpływ-wymaganej-retencji-nfr-zgo-02)
     - [1.4.6. Sieć](#146-sieć)
     - [1.4.7. Zasoby](#147-zasoby)
-    - [1.4.8. Wnioski ze szacowania](#148-wnioski-ze-szacowania)
-  - [1.5. Powiązanie problemów interesariuszy z wymaganiami](#15-powiązanie-problemów-interesariuszy-z-wymaganiami)
-    - [Pacjenci](#pacjenci)
-    - [Lekarze i personel medyczny](#lekarze-i-personel-medyczny)
-    - [Administracja szpitali i przychodni](#administracja-szpitali-i-przychodni)
-    - [Organy regulacyjne i instytucje nadzorujące](#organy-regulacyjne-i-instytucje-nadzorujące)
+    - [1.4.8. Wnioski](#148-wnioski)
 - [2. Projekt architektury systemu SOZ](#2-projekt-architektury-systemu-soz)
   - [2.1. Warstwy i główne decyzje architektoniczne](#21-warstwy-i-główne-decyzje-architektoniczne)
+    - [Warstwy główne](#warstwy-główne)
+    - [Główne decyzje architektoniczne:](#główne-decyzje-architektoniczne)
   - [2.2. Diagram kontekstu (C4 poziom 1)](#22-diagram-kontekstu-c4-poziom-1)
   - [2.3. Diagram kontenerów (C4 poziom 2)](#23-diagram-kontenerów-c4-poziom-2)
     - [Obsługa pacjenta](#obsługa-pacjenta)
@@ -55,10 +49,11 @@
     - [Placówka](#placówka)
   - [2.6. Model danych](#26-model-danych)
 
+---
 
 ## 1. Analiza wymagań systemu SOZ
 
-Rozdział zawiera analizę wymagań dla Systemu Opieki Zdrowotnej (SOZ), czyli platformy cyfrowej dla grupy medycznej prowadzącej **pięć szpitali** i **20 przychodni**. System ma łączyć pacjentów, personel medyczny i laboratoria diagnostyczne. Ma też obsługiwać telemedycynę, elektroniczną dokumentację medyczną (EDM), wymianę danych laboratoryjnych i panele analityczne, z zachowaniem zgodności z RODO i przepisami o ochronie danych pacjenta.
+Rozdział zawiera analizę wymagań dla Systemu Opieki Zdrowotnej (SOZ), który obejmuje pięć szpitali i 20 przychodni. System ma łączyć pacjentów, personel medyczny i laboratoria diagnostyczne. Ma też obsługiwać telemedycynę, elektroniczną dokumentację medyczną (EDM), wymianę danych laboratoryjnych i panele analityczne, z zachowaniem zgodności z RODO i przepisami o ochronie danych pacjenta.
 
 Rozdział ma następującą strukturę:
 
@@ -67,8 +62,6 @@ Rozdział ma następującą strukturę:
 3. **1.3 Wymagania niefunkcjonalne (NFR)**: jakie cechy jakościowe system musi spełniać.
 4. **1.4 Szacowanie skali systemu**: obliczenia „back of the envelope”, które pokazują rząd wielkości ruchu, danych i zasobów.
 5. **1.5 Powiązanie problemów interesariuszy z wymaganiami**: macierz pokazująca, które wymagania odpowiadają na które problemy.
-
----
 
 ### 1.1. Interesariusze i ich problemy
 
@@ -79,7 +72,7 @@ Rozdział ma następującą strukturę:
 | Administracja szpitali i przychodni         | Zarządzanie placówkami, zasobami i finansami                                      | Panel administracyjny, panele analityczne        |
 | Organy regulacyjne i instytucje nadzorujące | Nadzór nad ochroną danych i bezpieczeństwem informacji                            | Pośrednio: audyt, raporty, zgłoszenia incydentów |
 
-Poza czterema powyższymi grupami interesariuszy w wymaganiach funkcjonalnych występują też **aktorzy systemowi**: laboratoria (systemy LIS), pracownie diagnostyki obrazowej (PACS), szpitalne systemy HIS, krajowa platforma e-zdrowia (P1), NFZ oraz placówki spoza sieci (zob. 1.2).
+Poza czterema powyższymi grupami interesariuszy w wymaganiach funkcjonalnych występują też **aktorzy systemowi**, czyli laboratoria (systemy LIS), pracownie diagnostyki obrazowej (PACS), szpitalne systemy HIS, krajowa platforma e-zdrowia (P1), NFZ oraz placówki medyczne spoza rozważanej sieci.
 
 #### 1.1.1. Pacjenci
 
@@ -178,19 +171,7 @@ Instytucje odpowiedzialne za nadzór nad przestrzeganiem przepisów dotyczących
 - Zapewnienie integralności i poufności informacji.
 - Procedury reagowania na incydenty bezpieczeństwa.
 
----
-
 ### 1.2. Wymagania funkcjonalne (FR)
-
-#### Aktorzy i obszary wymagań
-
-Aktorzy systemu:
-
-1. Pacjenci
-2. Lekarze, pielęgniarki i pozostały personel medyczny
-3. Laboratoria
-4. Zewnętrzne placówki i systemy (integracja przez standardy HL7 i FHIR)
-5. Administracja placówki
 
 Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano osiem obszarów wymagań funkcjonalnych:
 
@@ -286,11 +267,7 @@ Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano 
 - **FR-IAM-05**: System musi umożliwiać pacjentowi składanie i wycofywanie zgód oraz oświadczeń (np. zgody na teleporadę, na kanały powiadomień).
 - **FR-IAM-06**: System musi rejestrować każdy dostęp do dokumentacji medycznej oraz udostępniać pacjentowi historię dostępu do jego dokumentacji.
 
----
-
 ### 1.3. Wymagania niefunkcjonalne (NFR)
-
-#### Obszary wymagań
 
 Na podstawie głównych celów systemu zdefiniowano dziewięć obszarów wymagań niefunkcjonalnych:
 
@@ -306,9 +283,7 @@ Na podstawie głównych celów systemu zdefiniowano dziewięć obszarów wymaga�
 | Monitorowanie i utrzymanie           | NFR-MON |
 | Użyteczność                          | NFR-UZY |
 
-#### Klasy usług
-
-Wymagania dotyczące dostępności i odtwarzania po awarii określono dla trzech klas usług:
+Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono dla trzech klas usług:
 
 | Klasa                               | Usługi                                                                                                                    | Dostępność                     | RPO   | RTO  |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----- | ---- |
@@ -513,7 +488,7 @@ Telemedycyna dominuje w ruchu sieciowym, dlatego serwery mediów skalujemy nieza
 | Hurtownia danych   | 8 vCPU, 32-64 GB RAM, 10 TB                                                                                                                                                         |
 | Kolejka integracji | 3 węzły, ok. 1 mln komunikatów dziennie (ok. 0,15 mln z integracji zewnętrznych i ok. 0,9 mln zdarzeń domenowych), czyli średnio ok. 12, a w szczycie ok. 40 komunikatów na sekundę |
 
-#### 1.4.8. Wnioski ze szacowania
+#### 1.4.8. Wnioski
 
 1. Ruch jest umiarkowany (ok. 305 RPS w szczycie, 750 RPS projektowo), więc wystarczy klasyczna architektura z replikami odczytu. Nie ma potrzeby shardingu bazy danych.
 2. Główne źródło ruchu to personel szpitali pracujący zmianowo (ponad 80% żądań). Portal pacjenta generuje niewielki ruch, ale ze skokami.
@@ -521,55 +496,6 @@ Telemedycyna dominuje w ruchu sieciowym, dlatego serwery mediów skalujemy nieza
 4. Telemedycyna najbardziej obciąża sieć, więc warto skalować ją osobno.
 5. Log audytowy ma wolumen większy niż cała dokumentacja kliniczna razem z wynikami, więc trzymamy go poza bazą transakcyjną, w osobnym magazynie tylko do dopisywania.
 6. Po 5 latach wolumen będzie około 2 razy większy. Wymagana 20-letnia retencja dokumentacji zwiększa łączny wolumen kilkukrotnie (zob. 1.4.5), co przesądza o konieczności archiwizacji i warstwowego przechowywania danych.
-
----
-
-### 1.5. Powiązanie problemów interesariuszy z wymaganiami
-
-Poniższa macierz pokazuje, że każdy zidentyfikowany problem interesariusza jest adresowany przez co najmniej jedno wymaganie funkcjonalne lub niefunkcjonalne.
-
-#### Pacjenci
-
-| Problem                                 | Wymagania                                                         |
-| --------------------------------------- | ----------------------------------------------------------------- |
-| Trudności z umawianiem wizyt            | FR-WIZ-01, FR-WIZ-03, FR-WIZ-04, FR-WIZ-05, FR-TEL-01, NFR-UZY-03 |
-| Rozproszenie dokumentacji medycznej     | FR-DOK-01, FR-DOK-02, FR-INT-01, FR-INT-03                        |
-| Brak łatwego dostępu do wyników badań   | FR-ZLE-04, FR-ZLE-05, NFR-WYD-03                                  |
-| Ograniczony dostęp do lekarzy           | FR-TEL-01 - FR-TEL-09, NFR-WYD-04                                 |
-| Brak przejrzystej informacji o leczeniu | FR-DOK-01, FR-DOK-07, FR-ZLE-04, FR-WIZ-02, FR-TEL-02             |
-| Obawy o bezpieczeństwo danych           | FR-IAM-01, FR-IAM-04, FR-IAM-05, FR-IAM-06, NFR-BEZ-05            |
-
-#### Lekarze i personel medyczny
-
-| Problem                                    | Wymagania                                                         |
-| ------------------------------------------ | ----------------------------------------------------------------- |
-| Rozproszona dokumentacja medyczna          | FR-DOK-02, FR-DOK-03, FR-DOK-05, FR-INT-01, NFR-WYD-02            |
-| Czasochłonne czynności administracyjne     | FR-DOK-04, FR-INT-04, NFR-UZY-04                                  |
-| Problemy z dostępem do wyników badań       | FR-ZLE-01, FR-ZLE-02, FR-ZLE-07, FR-INT-02, FR-INT-03, NFR-WYD-05 |
-| Brak integracji między placówkami          | FR-INT-01, FR-INT-06, NFR-IOP-01                                  |
-| Ograniczona możliwość konsultacji zdalnych | FR-TEL-06, FR-TEL-09, NFR-BEZ-06                                  |
-| Ryzyko błędów medycznych                   | FR-DOK-05, FR-ZLE-06, NFR-WYD-03, NFR-IOP-04                      |
-
-#### Administracja szpitali i przychodni
-
-| Problem                                        | Wymagania                                              |
-| ---------------------------------------------- | ------------------------------------------------------ |
-| Brak centralnego zarządzania                   | FR-IAM-02, NFR-BEZ-01, NFR-SKA-04                      |
-| Problemy z planowaniem zasobów                 | FR-WIZ-08, FR-WIZ-10, FR-TEL-07, FR-ANA-01             |
-| Niewystarczający dostęp do danych operacyjnych | FR-WIZ-09, FR-TEL-08, FR-ANA-01, FR-ANA-02, NFR-WYD-06 |
-| Nieefektywne procesy administracyjne           | FR-WIZ-06, FR-INT-05, FR-ROZ-05                        |
-| Trudności w analizie kosztów i wydajności      | FR-ROZ-06, FR-ANA-03, FR-ANA-04, FR-ANA-05             |
-| Wysokie koszty utrzymania infrastruktury IT    | NFR-SKA-02, NFR-SKA-03, NFR-SKA-05, NFR-MON-05         |
-
-#### Organy regulacyjne i instytucje nadzorujące
-
-| Problem                                 | Wymagania                                                 |
-| --------------------------------------- | --------------------------------------------------------- |
-| Ochrona danych osobowych                | FR-ANA-06, NFR-ZGO-01, NFR-ZGO-04, NFR-ZGO-06, NFR-MON-01 |
-| Ryzyko nieuprawnionego dostępu          | FR-IAM-03, NFR-BEZ-02, NFR-BEZ-03, NFR-BEZ-04             |
-| Brak pełnej identyfikowalności operacji | FR-IAM-06, NFR-BEZ-08                                     |
-| Bezpieczeństwo wymiany danych           | NFR-BEZ-05, NFR-IOP-01, NFR-NIE-06                        |
-| Zarządzanie incydentami bezpieczeństwa  | NFR-BEZ-09, NFR-ZGO-05, NFR-MON-04                        |
 
 ---
 
