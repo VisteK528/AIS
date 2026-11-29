@@ -635,8 +635,8 @@ System jest wdrożony w chmurze publicznej na terenie EOG (NFR-ZGO-04). Lokalnie
 ![Diagram wdrożenia - chmura](objects/04a-wdrozenie-chmura.svg)
 
 - Urządzenia użytkowników: przeglądarka pobiera portal i panele z hostingu aplikacji webowych (sieć CDN), a przeglądarka i aplikacja mobilna wywołują API przez równoważenie obciążenia.
-- Region podstawowy ma trzy strefy dostępności. Każda strefa zawiera pełny zestaw usług w klastrze kontenerów z autoskalowaniem (NFR-SKA-03), więc awaria jednej strefy nie przerywa pracy (NFR-NIE-01). Nowe wersje są wdrażane bez przestojów (NFR-DOS-05).
-- Dane: baza relacyjna ma węzeł główny w strefie A i repliki w strefach B i C. Magazyn obiektów ma warstwy gorącą i zimną (1.4.5). Hurtownia analityczna jest oddzielona od baz operacyjnych. Dziennik audytu jest w magazynie z blokadą modyfikacji.
+- Region podstawowy ma dwie strefy dostępności (A i B). Każda strefa zawiera pełny zestaw usług w klastrze kontenerów z autoskalowaniem (NFR-SKA-03), w tym 6 instancji API (1.4.7), więc awaria jednej strefy nie przerywa pracy (NFR-NIE-01). Nowe wersje są wdrażane bez przestojów (NFR-DOS-05).
+- Dane: baza relacyjna ma 1 węzeł główny i 2 repliki rozłożone na strefy A i B. Magazyn obiektów ma warstwy gorącą i zimną (1.4.5). Hurtownia analityczna jest oddzielona od baz operacyjnych. Dziennik audytu jest w magazynie z blokadą modyfikacji.
 - Monitorowanie i logi zbierają metryki, ślady i logi ze wszystkich usług (NFR-MON-01..04).
 - Region zapasowy zawiera repliki bazy i magazynu obiektów, codzienne, szyfrowane i niemodyfikowalne kopie zapasowe (NFR-NIE-04) oraz klaster w gotowości. Po awarii regionu ruch jest przełączany do regionu zapasowego.
 

@@ -38,7 +38,7 @@ component soz.appointments "03-komponenty-wizyty" "C4 poziom 3 - komponenty usł
     exclude "soz.integration -> soz.eventQueue"
 }
 
-deployment soz prod "04a-wdrozenie-chmura" "Wdrożenie - urządzenia użytkowników, region podstawowy z trzema strefami dostępności i region zapasowy w EOG." {
+deployment soz prod "04a-wdrozenie-chmura" "Wdrożenie - urządzenia użytkowników, region podstawowy z dwiema strefami dostępności i region zapasowy w EOG." {
     include prod.users prod.primary prod.dr
     exclude prod.facility
     exclude "relationship.tag!=Infrastruktura"

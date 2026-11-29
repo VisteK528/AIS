@@ -4,6 +4,23 @@ Każdy wpis: data, co zmieniono i dlaczego. Najnowsze wpisy na górze. Drobne po
 
 ---
 
+## 2026-11-29 - Wdrożenie: dwie strefy dostępności
+
+### Zmiany
+
+| Zmiana | Pliki | Uzasadnienie |
+|---|---|---|
+| Węzeł „Strefy dostępności A, B, C” (3 instancje) → „Strefy dostępności A, B” (2 instancje), w opisie 6 instancji API na strefę | `model/deployment.dsl` | raport 1.4.7: 6 instancji API w każdej z 2 stref (12 razem), NFR-NIE-01 |
+| Opis węzła „Baza relacyjna”: 1 węzeł główny i 2 repliki rozłożone na strefy A i B | `model/deployment.dsl` | 1.4.7: 1 primary i 2 repliki; przy 2 strefach nie ma strefy C |
+| Opis widoku `04a`: dwie strefy dostępności | `views/c4.dsl` | zgodność z modelem |
+| Opis stref i bazy w 2.5 | `docs/report.md` | zgodność rozdziału 2 z rozdziałem 1 |
+
+### Do zrobienia ręcznie
+
+- Zmiana nazwy węzła może usunąć zapisane pozycje węzła stref i wszystkiego w nim (klaster, usługi, instancje kontenerów). Poprawić układ widoków `04a` i `04b` i wyeksportować `docs/objects/04a-wdrozenie-chmura.svg` oraz `docs/objects/04b-wdrozenie-placowka.svg`.
+
+---
+
 ## 2026-11-26 - Uzupełnienie modelu o wymagania zadania i raportu
 
 Poprawki po porównaniu modelu z zadaniem (punkt 2) i raportem (`docs/report.md`).

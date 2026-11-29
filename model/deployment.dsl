@@ -12,7 +12,7 @@ prod = deploymentEnvironment "Produkcja" {
         }
         vpnHub = infrastructureNode "Brama VPN" "Szyfrowane połączenia z placówkami."
 
-        az = deploymentNode "Strefy dostępności A, B, C" "Każda strefa ma pełny zestaw usług; awaria strefy nie przerywa pracy." "" "" 3 {
+        az = deploymentNode "Strefy dostępności A, B" "Każda z 2 stref ma pełny zestaw usług, w tym 6 instancji API (1.4.7); awaria strefy nie przerywa pracy (NFR-NIE-01)." "" "" 2 {
             cluster = deploymentNode "Klaster kontenerów" "Autoskalowanie, wdrożenia bez przestojów (NFR-SKA-03, NFR-DOS-05)." {
                 gwInst = containerInstance soz.apiGateway primaryGroup
                 idInst = containerInstance soz.identity primaryGroup
@@ -29,7 +29,7 @@ prod = deploymentEnvironment "Produkcja" {
             }
         }
 
-        dbNode = deploymentNode "Baza relacyjna" "Węzeł główny w strefie A, repliki w strefach B i C." {
+        dbNode = deploymentNode "Baza relacyjna" "1 węzeł główny i 2 repliki rozłożone na strefy A i B." {
             dbInst = containerInstance soz.database primaryGroup
         }
         blobNode = deploymentNode "Magazyn obiektów" "Warstwy gorąca i zimna; dane szyfrowane." {
