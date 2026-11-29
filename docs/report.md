@@ -400,19 +400,6 @@ Architekturę opisano modelem C4.
 
 Z systemu korzystają trzy grupy użytkowników: pacjenci (także opiekunowie i pełnomocnicy), personel medyczny (lekarze, pielęgniarki) oraz administracja placówek (rejestracja, zarząd, analitycy).
 
-| System zewnętrzny       | Rola wobec SOZ                                                                  | Wymagania            |
-| ----------------------- | ------------------------------------------------------------------------------- | -------------------- |
-| Systemy szpitalne       | HIS i PACS szpitali: przesyłają informacje o pobytach, dokumentację i obrazy    | FR-INT-01, FR-INT-03 |
-| Laboratoria             | Systemy LIS: przyjmują zlecenia i odsyłają wyniki                               | FR-INT-02, FR-ZLE-03 |
-| Platforma P1            | Rejestruje e-recepty i e-skierowania, przyjmuje zdarzenia medyczne i indeksy EDM, obsługuje CeR i deklaracje POZ | FR-INT-04, FR-INT-07, FR-DOK-08, FR-WIZ-13, FR-WIZ-14 |
-| NFZ                     | Weryfikuje uprawnienia pacjentów (eWUŚ), przyjmuje listy oczekujących i dane sprawozdawcze | FR-INT-05, FR-ROZ-05, FR-WIZ-15 |
-| Węzeł Krajowy           | Potwierdza tożsamość pacjentów przy zakładaniu konta i logowaniu                | FR-IAM-01            |
-| Bramka płatności        | Obsługuje płatności online i zwroty                                             | FR-ROZ-02, FR-ROZ-03 |
-| Dostawcy SMS / e-mail   | Doręczają powiadomienia i przypomnienia                                         | FR-WIZ-02, FR-ZLE-05 |
-| Placówki spoza sieci    | Wymieniają dokumentację i skierowania w standardzie HL7 FHIR                    | FR-INT-06            |
-
----
-
 ### 2.3. Diagramy kontenerów
 
 Ze względu na liczbę kontenerów składających się na system zdecydowano się przedstawić go w trzech widokach:
@@ -444,18 +431,6 @@ Personel medyczny pracuje w panelu lekarza, który przez bramę API korzysta z u
 Do szczegółowego opisu wybrano usługę **Wizyty**:
 
 ![Diagram komponentów usługi Wizyty](objects/03-komponenty-wizyty.svg)
-
-| Komponent                  | Odpowiedzialność                                                                | Wymagania                    |
-| -------------------------- | ------------------------------------------------------------------------------- | ---------------------------- |
-| Obsługa żądań              | Przyjmuje żądania pacjentów i rejestracji, sprawdza uprawnienia                 | FR-WIZ-01/05/06/07, NFR-BEZ-03 |
-| Grafiki lekarzy            | Godziny pracy, przypisane gabinety i sprzęt, podział na terminy                 | FR-WIZ-08/10                 |
-| Wyszukiwanie terminów      | Szybki podgląd aktualnych wolnych terminów                                      | FR-WIZ-03, NFR-WYD-01        |
-| Rezerwacja terminu         | Rezerwuje termin tak, by nie mógł go zająć nikt inny                            | FR-WIZ-01/04                 |
-| Odwołania i zwroty         | Odwołuje wizytę i zleca zwrot zgodnie z regulaminem placówki                    | FR-WIZ-05/07, FR-ROZ-03      |
-| Przypomnienia              | Planuje przypomnienia na 24 h (lub 1 h) przed wizytą                            | FR-WIZ-02                    |
-| Weryfikacja uprawnień i skierowań | Sprawdza ubezpieczenie (eWUŚ) bez blokowania rezerwacji i e-skierowanie w P1 | FR-INT-05, FR-WIZ-13, NFR-IOP-05 |
-| Synchronizacja z CeR       | Przekazuje terminy do CeR, przyjmuje z niej rezerwacje, zmiany i odwołania      | FR-WIZ-14, NFR-IOP-05        |
-| Publikacja zdarzeń         | Niezawodnie publikuje zmiany wizyt dla innych usług i analityki                 | NFR-NIE-06, FR-WIZ-09        |
 
 **Przebieg rezerwacji wizyty:**
 
@@ -496,7 +471,7 @@ System jest wdrożony w chmurze publicznej na terenie EOG (NFR-ZGO-04). Lokalnie
 
 Każda z 25 placówek (5 szpitali i 20 przychodni) łączy się z chmurą szyfrowanym tunelem VPN, a szpitale mają dwa łącza od różnych operatorów. Personel pracuje na stanowiskach z przeglądarką, w której działają panel lekarza i panel administracji. Systemy szpitalne (HIS, PACS i LIS szpitala) przesyłają dane do usługi integracji, która wymienia też zlecenia i wyniki z laboratoriami zewnętrznymi. Węzeł awaryjny w placówce otrzymuje z usługi Wizyty plan dnia, dzięki czemu przy utracie łączności personel ma dostęp do listy wizyt i podstawowych danych pacjentów na bieżący dzień (NFR-DOS-06).
 
-Relacje między placówką a chmurą są logiczne; fizycznie cały ruch przechodzi szyfrowanym tunelem VPN między routerem placówki a bramą VPN.
+Relacje między placówką a chmurą są logiczne, fizycznie cały ruch przechodzi szyfrowanym tunelem VPN między routerem placówki a bramą VPN.
 
 ---
 
