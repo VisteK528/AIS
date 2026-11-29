@@ -29,7 +29,6 @@
     - [1.4.5. Wpływ wymaganej retencji (NFR-ZGO-02)](#145-wpływ-wymaganej-retencji-nfr-zgo-02)
     - [1.4.6. Sieć](#146-sieć)
     - [1.4.7. Zasoby](#147-zasoby)
-    - [1.4.8. Wnioski](#148-wnioski)
 - [2. Projekt architektury systemu SOZ](#2-projekt-architektury-systemu-soz)
   - [2.1. Warstwy i główne decyzje architektoniczne](#21-warstwy-i-główne-decyzje-architektoniczne)
     - [Warstwy główne](#warstwy-główne)
@@ -54,13 +53,13 @@ Rozdział zawiera analizę wymagań dla Systemu Opieki Zdrowotnej (SOZ), który 
 
 Tabela zestawia grupy interesariuszy systemu SOZ z ich rolą, głównymi problemami i kanałem dostępu.
 
-| Interesariusz | Rola w systemie | Główne problemy | Kanał dostępu |
-| ------------- | ------------------------- | ------------------------------------------------- | ------------- |
-| Pacjenci | Główni użytkownicy usług medycznych, zarządzający własnym procesem leczenia. | trudne umawianie wizyt (telefon, kolejki, terminy); rozproszona dokumentacja w placówkach; opóźniony, osobisty odbiór wyników; wizyty osobiste zamiast zdalnych; nieprzejrzysta historia i plan leczenia; obawy o bezpieczeństwo danych | Portal internetowy, aplikacja mobilna |
-| Lekarze i personel medyczny | Diagnoza, leczenie, dokumentacja i decyzje kliniczne; pielęgniarki i położne to najliczniejsza grupa użytkowników, pracująca zmianowo. | rozproszona dokumentacja medyczna; czasochłonne czynności administracyjne; wyniki badań w różnych systemach; brak wymiany danych między placówkami; brak poufnego narzędzia telekonsultacji; ryzyko błędów przez niekompletne dane; dokumentacja pielęgniarska i realizacja zleceń w wielu systemach | Panel personelu medycznego (uprawnienia wg roli, FR-IAM-02) |
-| Administracja szpitali i przychodni | Zarządzanie placówkami, personelem, zasobami, harmonogramami i finansami. | brak centralnego zarządzania placówkami; trudne planowanie lekarzy, gabinetów i sprzętu; brak aktualnych danych operacyjnych; ręczne, powielane procesy administracyjne; brak jednolitych raportów kosztów i wydajności; wysokie koszty utrzymania wielu systemów IT | Panel administracyjny, panele analityczne |
-| Rejestracja i personel diagnostyczny | Obsługa wizyt, zleceń i wyników (rejestracja, sekretariaty, laboratoria, pracownie obrazowe). | ręczne umawianie i weryfikacja uprawnień; przepisywanie zleceń i wyników między systemami | Panel administracji / panel personelu |
-| Organy regulacyjne i instytucje nadzorujące | Nadzór nad ochroną danych, bezpieczeństwem informacji i systemem ochrony zdrowia (UODO, Ministerstwo Zdrowia, Centrum e-Zdrowia, NFZ). | ochrona danych szczególnej kategorii; ryzyko nieuprawnionego dostępu; brak pełnej identyfikowalności dostępu; bezpieczeństwo wymiany danych między placówkami; wykrywanie i obsługa incydentów; NFZ jako płatnik: wymóg sprawozdawczości, CeR i list oczekujących | Pośrednio: audyt, raporty, zgłoszenia incydentów |
+| Interesariusz                               | Rola w systemie                                                                                                                        | Główne problemy                                                                                                                                                                                                                                                                                      | Kanał dostępu                                               |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Pacjenci                                    | Główni użytkownicy usług medycznych, zarządzający własnym procesem leczenia.                                                           | trudne umawianie wizyt (telefon, kolejki, terminy); rozproszona dokumentacja w placówkach; opóźniony, osobisty odbiór wyników; wizyty osobiste zamiast zdalnych; nieprzejrzysta historia i plan leczenia; obawy o bezpieczeństwo danych                                                              | Portal internetowy, aplikacja mobilna                       |
+| Lekarze i personel medyczny                 | Diagnoza, leczenie, dokumentacja i decyzje kliniczne; pielęgniarki i położne to najliczniejsza grupa użytkowników, pracująca zmianowo. | rozproszona dokumentacja medyczna; czasochłonne czynności administracyjne; wyniki badań w różnych systemach; brak wymiany danych między placówkami; brak poufnego narzędzia telekonsultacji; ryzyko błędów przez niekompletne dane; dokumentacja pielęgniarska i realizacja zleceń w wielu systemach | Panel personelu medycznego (uprawnienia wg roli, FR-IAM-02) |
+| Administracja szpitali i przychodni         | Zarządzanie placówkami, personelem, zasobami, harmonogramami i finansami.                                                              | brak centralnego zarządzania placówkami; trudne planowanie lekarzy, gabinetów i sprzętu; brak aktualnych danych operacyjnych; ręczne, powielane procesy administracyjne; brak jednolitych raportów kosztów i wydajności; wysokie koszty utrzymania wielu systemów IT                                 | Panel administracyjny, panele analityczne                   |
+| Rejestracja i personel diagnostyczny        | Obsługa wizyt, zleceń i wyników (rejestracja, sekretariaty, laboratoria, pracownie obrazowe).                                          | ręczne umawianie i weryfikacja uprawnień; przepisywanie zleceń i wyników między systemami                                                                                                                                                                                                            | Panel administracji / panel personelu                       |
+| Organy regulacyjne i instytucje nadzorujące | Nadzór nad ochroną danych, bezpieczeństwem informacji i systemem ochrony zdrowia (UODO, Ministerstwo Zdrowia, Centrum e-Zdrowia, NFZ). | ochrona danych szczególnej kategorii; ryzyko nieuprawnionego dostępu; brak pełnej identyfikowalności dostępu; bezpieczeństwo wymiany danych między placówkami; wykrywanie i obsługa incydentów; NFZ jako płatnik: wymóg sprawozdawczości, CeR i list oczekujących                                    | Pośrednio: audyt, raporty, zgłoszenia incydentów            |
 
 Poza interesariuszami w wymaganiach występują aktorzy systemowi: laboratoria (LIS), pracownie diagnostyki obrazowej (PACS), szpitalne systemy HIS, krajowa platforma e-zdrowia (P1), NFZ oraz placówki medyczne spoza sieci.
 
@@ -253,14 +252,14 @@ Celem szacunku jest ustalenie rzędu wielkości ruchu, danych i zasobów, aby do
 | Lekarze                                             | 1050 (300 w przychodniach, 750 w szpitalach)                                                                                  |
 | Pielęgniarki i położne                              | 2300 (ok. 2000 w szpitalach, czyli ok. 1 etat na łóżko przy pracy zmianowej, i 300 w przychodniach, po ok. 15 na przychodnię) |
 | Pozostały personel z kontem                         | 1650 (rejestracja i sekretariaty medyczne 800, diagnostyka laboratoryjna i obrazowa 450, administracja, analitycy i IT 400)   |
-| Konta personelu (razem)                             | 5000                                                                                                                      |
+| Konta personelu (razem)                             | 5000                                                                                                                          |
 | Pacjenci (wszyscy z kontem w portalu lub aplikacji) | 500 000, w tym 250 000 korzystających ze świadczeń w ciągu roku (ok. 7 wizyt rocznie na pacjenta)                             |
 | Aktywni użytkownicy portalu                         | 10 000 dziennie (2% kont)                                                                                                     |
 | Wizyty ambulatoryjne                                | 15 dziennie na lekarza w przychodni, 500 dziennie na szpital (poradnie przyszpitalne)                                         |
 | Telemedycyna                                        | 25% wizyt ambulatoryjnych                                                                                                     |
 | Dni pracy ambulatorium                              | 250 w roku (szpitale, SOR i diagnostyka obrazowa działają 365 dni)                                                            |
-| Wzrost wolumenu                                     | 15% rocznie, czyli ok. 2 raza w 5 lat, zgodnie z NFR-SKA-05                                                                       |
-| Retencja                                            | Wymagana retencja dokumentacji to 20 lat (NFR-ZGO-02)                                  |
+| Wzrost wolumenu                                     | 15% rocznie, czyli ok. 2 raza w 5 lat, zgodnie z NFR-SKA-05                                                                   |
+| Retencja                                            | Wymagana retencja dokumentacji to 20 lat (NFR-ZGO-02)                                                                         |
 
 Zakładamy, że każdy pacjent sieci ma konto w portalu lub aplikacji (FR-IAM-01), więc liczba kont jest równa liczbie pacjentów w kartotece (FR-DOK-02). Dziennie loguje się ok. 10 000 pacjentów, co odpowiada skali dziennych kontaktów z placówkami: ok. 7000 wizyt, w tym ok. 1750 teleporad, do tego odbiór wyników i umawianie kolejnych wizyt.
 
@@ -277,7 +276,7 @@ Zakładamy, że każdy pacjent sieci ma konto w portalu lub aplikacji (FR-IAM-01
 | Źródło          | Obliczenie                                                                                                  | RPS w szczycie |
 | --------------- | ----------------------------------------------------------------------------------------------------------- | -------------- |
 | Personel        | W szczycie (dzienna zmiana w dzień roboczy) pracuje ok. 50% z 5000 kont, czyli 2500 osób, 1 żądanie na 10 s | 250            |
-| Portal pacjenta | 1500 użytkowników w godzinie szczytu (15% z 10 000), 20 żądań na sesję, skoki razy 3                            | 25             |
+| Portal pacjenta | 1500 użytkowników w godzinie szczytu (15% z 10 000), 20 żądań na sesję, skoki razy 3                        | 25             |
 | Integracje      | HIS, LIS, PACS, P1, weryfikacja uprawnień w NFZ                                                             | 30             |
 | **Razem**       |                                                                                                             | **305**        |
 
@@ -354,22 +353,9 @@ Telemedycyna dominuje w ruchu sieciowym, dlatego serwery mediów skalujemy nieza
 | Hurtownia danych   | 8 vCPU, 32-64 GB RAM, 10 TB                                                                                                                                                         |
 | Kolejka integracji | 3 węzły, ok. 1 mln komunikatów dziennie (ok. 0,15 mln z integracji zewnętrznych i ok. 0,9 mln zdarzeń domenowych), czyli średnio ok. 12, a w szczycie ok. 40 komunikatów na sekundę |
 
-#### 1.4.8. Wnioski
-
-1. Ruch jest umiarkowany (ok. 305 RPS w szczycie, 750 RPS projektowo), więc wystarczy klasyczna architektura z replikami odczytu. Nie ma potrzeby shardingu bazy danych.
-2. Główne źródło ruchu to personel szpitali pracujący zmianowo (ponad 80% żądań). Portal pacjenta generuje niewielki ruch, ale ze skokami.
-3. Obrazy to ponad 95% danych i potrzebują osobnego magazynu obiektowego z podziałem na warstwy gorącą i zimną.
-4. Telemedycyna najbardziej obciąża sieć, więc warto skalować ją osobno.
-5. Log audytowy ma wolumen większy niż cała dokumentacja kliniczna razem z wynikami, więc trzymamy go poza bazą transakcyjną, w osobnym magazynie tylko do dopisywania.
-6. Po 5 latach wolumen będzie około 2 razy większy. Wymagana 20-letnia retencja dokumentacji zwiększa łączny wolumen kilkukrotnie (zob. 1.4.5), co przesądza o konieczności archiwizacji i warstwowego przechowywania danych.
-
 ---
 
 ## 2. Projekt architektury systemu SOZ
-
-Architekturę opisano modelem C4.
-
----
 
 ### 2.1. Warstwy i główne decyzje architektoniczne
 
@@ -391,8 +377,6 @@ Architekturę opisano modelem C4.
 4. Jedna baza relacyjna z osobnym schematem dla każdej usługi. Szacunek z 1.4 pokazał, że ruch (ok. 750 RPS) mieści się w jednym klastrze z replikami odczytu. Osobne schematy zachowują niezależność usług bez kosztu utrzymania wielu baz.
 5. Osobne magazyny dla danych o innej charakterystyce. Obrazy to ponad 95% danych, więc trafiają do magazynu obiektów z warstwami gorącą i zimną. Dziennik audytu ma większy wolumen niż cała dokumentacja i musi być niemodyfikowalny, więc jest osobnym magazynem tylko do dopisywania (NFR-BEZ-08). Hurtownia analityczna jest oddzielona od baz operacyjnych (NFR-WYD-06, NFR-ZGO-06).
 6. Jeden punkt integracji. Usługa Integracja HL7 / FHIR tłumaczy formaty i oddziela usługi od systemów zewnętrznych, więc zmiana po stronie partnera dotyczy tylko jednej usługi.
-
----
 
 ### 2.2. Diagram kontekstu
 
@@ -424,8 +408,6 @@ Pacjent loguje się przez usługę Tożsamość i dostęp, która potwierdza jeg
 
 Personel medyczny pracuje w panelu lekarza, który przez bramę API korzysta z usług Dokumentacja medyczna oraz Zlecenia i wyniki. Zlecenia są publikowane w kolejce i przekazywane przez usługę integracji do laboratoriów. Wyniki wracają tą samą drogą do dokumentacji pacjenta i do usługi Powiadomienia, która w przypadku wyniku krytycznego wysyła pilny alert do panelu lekarza (NFR-WYD-03). Systemy HIS przesyłają informacje o pobytach, dokumentację i obrazy. Obrazy są archiwizowane w magazynie obiektów, z którego panel lekarza wyświetla je bezpośrednio (NFR-WYD-05). Te relacje widać na diagramie przeglądowym. Dokumentacja medyczna rejestruje e-recepty i e-skierowania w platformie P1 synchronicznie, przez usługę integracji (FR-DOK-08). Zdarzenia medyczne i indeksy EDM są raportowane do P1 asynchronicznie.
 
----
-
 ### 2.4. Diagram komponentów
 
 Do szczegółowego opisu wybrano usługę **Wizyty**:
@@ -442,8 +424,6 @@ Do szczegółowego opisu wybrano usługę **Wizyty**:
 6. Publikacja zdarzeń przekazuje informację o rezerwacji do kolejki. Zdarzenie zapisywane jest razem z rezerwacją, więc nie zostanie utracone nawet przy chwilowej awarii kolejki (NFR-NIE-06).
 7. Synchronizacja z CeR przekazuje do CeR wolne terminy z Grafików lekarzy. Rezerwacje z CeR trafiają do Rezerwacji terminu, która blokuje termin tak samo jak przy rezerwacji w SOZ (FR-WIZ-14).
 8. Przypomnienia cyklicznie odczytują nadchodzące wizyty i publikują zdarzenia, na podstawie których usługa Powiadomienia wysyła przypomnienia (FR-WIZ-02).
-
----
 
 ### 2.5. Diagram wdrożenia
 
@@ -472,8 +452,6 @@ System jest wdrożony w chmurze publicznej na terenie EOG (NFR-ZGO-04). Lokalnie
 Każda z 25 placówek (5 szpitali i 20 przychodni) łączy się z chmurą szyfrowanym tunelem VPN, a szpitale mają dwa łącza od różnych operatorów. Personel pracuje na stanowiskach z przeglądarką, w której działają panel lekarza i panel administracji. Systemy szpitalne (HIS, PACS i LIS szpitala) przesyłają dane do usługi integracji, która wymienia też zlecenia i wyniki z laboratoriami zewnętrznymi. Węzeł awaryjny w placówce otrzymuje z usługi Wizyty plan dnia, dzięki czemu przy utracie łączności personel ma dostęp do listy wizyt i podstawowych danych pacjentów na bieżący dzień (NFR-DOS-06).
 
 Relacje między placówką a chmurą są logiczne, fizycznie cały ruch przechodzi szyfrowanym tunelem VPN między routerem placówki a bramą VPN.
-
----
 
 ### 2.6. Model danych
 
