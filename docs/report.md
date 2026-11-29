@@ -1,5 +1,11 @@
 # Projekt System opieki zdrowotnej (SOZ) <!-- omit in toc -->
 
+Autorzy
+> Piotr Patek
+> Jan Potaszyński
+> Nazar Mazylo
+> Tadeusz Chmielik
+
 ## Spis treści <!-- omit in toc -->
 - [1. Analiza wymagań systemu SOZ](#1-analiza-wymagań-systemu-soz)
   - [1.1. Interesariusze i ich problemy](#11-interesariusze-i-ich-problemy)
