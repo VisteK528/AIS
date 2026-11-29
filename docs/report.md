@@ -38,11 +38,11 @@
   - [2.1. Warstwy i główne decyzje architektoniczne](#21-warstwy-i-główne-decyzje-architektoniczne)
     - [Warstwy główne](#warstwy-główne)
     - [Główne decyzje architektoniczne:](#główne-decyzje-architektoniczne)
-  - [2.2. Diagram kontekstu (C4 poziom 1)](#22-diagram-kontekstu-c4-poziom-1)
-  - [2.3. Diagram kontenerów (C4 poziom 2)](#23-diagram-kontenerów-c4-poziom-2)
+  - [2.2. Diagram kontekstu](#22-diagram-kontekstu)
+  - [2.3. Diagramy kontenerów](#23-diagramy-kontenerów)
     - [Obsługa pacjenta](#obsługa-pacjenta)
     - [Obsługa kliniczna](#obsługa-kliniczna)
-  - [2.4. Diagram komponentów (C4 poziom 3)](#24-diagram-komponentów-c4-poziom-3)
+  - [2.4. Diagram komponentów](#24-diagram-komponentów)
   - [2.5. Diagram wdrożenia](#25-diagram-wdrożenia)
     - [Chmura](#chmura)
     - [Placówka](#placówka)
@@ -380,7 +380,7 @@ Celem szacunku jest ustalenie rzędu wielkości ruchu, danych i zasobów, aby do
 | Telemedycyna                                        | 25% wizyt ambulatoryjnych                                                                                                     |
 | Dni pracy ambulatorium                              | 250 w roku (szpitale, SOR i diagnostyka obrazowa działają 365 dni)                                                            |
 | Wzrost wolumenu                                     | 15% rocznie, czyli ok. 2× w 5 lat, zgodnie z NFR-SKA-05                                                                       |
-| Retencja                                            | 5 lat w szacunku bazowym. Wymagana retencja dokumentacji to 20 lat (NFR-ZGO-02), zob. 1.4.5                                   |
+| Retencja                                            | Wymagana retencja dokumentacji to 20 lat (NFR-ZGO-02)                                  |
 
 Zakładamy, że każdy pacjent sieci ma konto w portalu lub aplikacji (FR-IAM-01), więc liczba kont jest równa liczbie pacjentów w kartotece (FR-DOK-02). Dziennie loguje się ok. 10 000 pacjentów, co odpowiada skali dziennych kontaktów z placówkami: ok. 7000 wizyt, w tym ok. 1750 teleporad, do tego odbiór wyników i umawianie kolejnych wizyt.
 
@@ -514,7 +514,7 @@ Architekturę opisano modelem C4.
 
 ---
 
-### 2.2. Diagram kontekstu (C4 poziom 1)
+### 2.2. Diagram kontekstu
 
 ![Diagram kontekstu SOZ](objects/01-kontekst.svg)
 
@@ -533,9 +533,9 @@ Z systemu korzystają trzy grupy użytkowników: pacjenci (także opiekunowie i 
 
 ---
 
-### 2.3. Diagram kontenerów (C4 poziom 2)
+### 2.3. Diagramy kontenerów
 
-Ze względu na liczbę kontenerów poziom 2 przedstawiono w trzech widokach:
+Ze względu na liczbę kontenerów składających się na system zdecydowano się przedstawić go w trzech widokach:
 
 - przegląd wszystkich kontenerów w pięciu warstwach, bez relacji szczegółowych i systemów zewnętrznych,
 - obsługa pacjenta: wizyty, teleporady, płatności i powiadomienia,
@@ -559,7 +559,7 @@ Personel medyczny pracuje w panelu lekarza, który przez bramę API korzysta z u
 
 ---
 
-### 2.4. Diagram komponentów (C4 poziom 3)
+### 2.4. Diagram komponentów
 
 Do szczegółowego opisu wybrano usługę **Wizyty**:
 
@@ -629,5 +629,3 @@ Krotności relacji są podane na diagramie. Przyjęte uproszczenia:
 - Rola jest atrybutem pracownika, a nie osobną encją. Pracownik może mieć wiele ról i placówek (FR-IAM-02).
 - Dokument medyczny i wynik badania są wersjonowane. Korekta tworzy nową wersję, a poprzednia zostaje zachowana (FR-DOK-06, FR-ZLE-03). Dokumentacji nie usuwa się przed upływem okresu przechowywania (FR-DOK-09).
 - Obrazy są przechowywane w magazynie obiektów, a encja Badanie obrazowe przechowuje opis i odwołania do nich.
-
----
