@@ -440,10 +440,6 @@ System jest wdrożony w chmurze publicznej na terenie EOG (NFR-ZGO-04). Lokalnie
 
 ![Diagram wdrożenia - placówka](objects/04b-wdrozenie-placowka.svg)
 
-Każda z 25 placówek (5 szpitali i 20 przychodni) łączy się z chmurą szyfrowanym tunelem VPN, a szpitale mają dwa łącza od różnych operatorów. Personel pracuje na stanowiskach z przeglądarką, w której działają panel lekarza i panel administracji. Systemy szpitalne (HIS, PACS i LIS szpitala) przesyłają dane do usługi integracji, która wymienia też zlecenia i wyniki z laboratoriami zewnętrznymi. Węzeł awaryjny w placówce otrzymuje z usługi Wizyty plan dnia, dzięki czemu przy utracie łączności personel ma dostęp do listy wizyt i podstawowych danych pacjentów na bieżący dzień (NFR-DOS-06).
-
-Relacje między placówką a chmurą są logiczne, fizycznie cały ruch przechodzi szyfrowanym tunelem VPN między routerem placówki a bramą VPN.
-
 #### Chmura
 
 ![Diagram wdrożenia - chmura](objects/04a-wdrozenie-chmura.svg)
