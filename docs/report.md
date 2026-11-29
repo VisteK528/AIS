@@ -3,10 +3,6 @@
 ## Spis treści <!-- omit in toc -->
 - [1. Analiza wymagań systemu SOZ](#1-analiza-wymagań-systemu-soz)
   - [1.1. Interesariusze i ich problemy](#11-interesariusze-i-ich-problemy)
-    - [1.1.1. Pacjenci](#111-pacjenci)
-    - [1.1.2. Lekarze i personel medyczny](#112-lekarze-i-personel-medyczny)
-    - [1.1.3. Administracja szpitali i przychodni](#113-administracja-szpitali-i-przychodni)
-    - [1.1.4. Organy regulacyjne i instytucje nadzorujące](#114-organy-regulacyjne-i-instytucje-nadzorujące)
   - [1.2. Wymagania funkcjonalne (FR)](#12-wymagania-funkcjonalne-fr)
     - [1.2.1. Wizyty i teleporady (FR-WIZ)](#121-wizyty-i-teleporady-fr-wiz)
     - [1.2.2. Dokumentacja medyczna (FR-DOK)](#122-dokumentacja-medyczna-fr-dok)
@@ -56,111 +52,17 @@ Rozdział zawiera analizę wymagań dla Systemu Opieki Zdrowotnej (SOZ), który 
 
 ### 1.1. Interesariusze i ich problemy
 
-| Interesariusz                               | Rola w systemie                                                                   | Główny kanał dostępu                             |
-| ------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Pacjenci                                    | Główni użytkownicy usług medycznych                                               | Portal internetowy, aplikacja mobilna            |
-| Lekarze i personel medyczny                 | Użytkownicy profesjonalni: diagnoza, leczenie, opieka pielęgniarska, dokumentacja | Panel lekarza (panel personelu medycznego)       |
-| Administracja szpitali i przychodni         | Zarządzanie placówkami, zasobami i finansami                                      | Panel administracyjny, panele analityczne        |
-| Organy regulacyjne i instytucje nadzorujące | Nadzór nad ochroną danych i bezpieczeństwem informacji                            | Pośrednio: audyt, raporty, zgłoszenia incydentów |
+Tabela zestawia grupy interesariuszy systemu SOZ z ich rolą, głównymi problemami i kanałem dostępu.
 
-Poza czterema powyższymi grupami interesariuszy w wymaganiach funkcjonalnych występują też **aktorzy systemowi**, czyli laboratoria (systemy LIS), pracownie diagnostyki obrazowej (PACS), szpitalne systemy HIS, krajowa platforma e-zdrowia (P1), NFZ oraz placówki medyczne spoza rozważanej sieci.
+| Interesariusz | Rola w systemie | Główne problemy | Kanał dostępu |
+| ------------- | ------------------------- | ------------------------------------------------- | ------------- |
+| Pacjenci | Główni użytkownicy usług medycznych, zarządzający własnym procesem leczenia. | trudne umawianie wizyt (telefon, kolejki, terminy); rozproszona dokumentacja w placówkach; opóźniony, osobisty odbiór wyników; wizyty osobiste zamiast zdalnych; nieprzejrzysta historia i plan leczenia; obawy o bezpieczeństwo danych | Portal internetowy, aplikacja mobilna |
+| Lekarze i personel medyczny | Diagnoza, leczenie, dokumentacja i decyzje kliniczne; pielęgniarki i położne to najliczniejsza grupa użytkowników, pracująca zmianowo. | rozproszona dokumentacja medyczna; czasochłonne czynności administracyjne; wyniki badań w różnych systemach; brak wymiany danych między placówkami; brak poufnego narzędzia telekonsultacji; ryzyko błędów przez niekompletne dane; dokumentacja pielęgniarska i realizacja zleceń w wielu systemach | Panel personelu medycznego (uprawnienia wg roli, FR-IAM-02) |
+| Administracja szpitali i przychodni | Zarządzanie placówkami, personelem, zasobami, harmonogramami i finansami. | brak centralnego zarządzania placówkami; trudne planowanie lekarzy, gabinetów i sprzętu; brak aktualnych danych operacyjnych; ręczne, powielane procesy administracyjne; brak jednolitych raportów kosztów i wydajności; wysokie koszty utrzymania wielu systemów IT | Panel administracyjny, panele analityczne |
+| Rejestracja i personel diagnostyczny | Obsługa wizyt, zleceń i wyników (rejestracja, sekretariaty, laboratoria, pracownie obrazowe). | ręczne umawianie i weryfikacja uprawnień; przepisywanie zleceń i wyników między systemami | Panel administracji / panel personelu |
+| Organy regulacyjne i instytucje nadzorujące | Nadzór nad ochroną danych, bezpieczeństwem informacji i systemem ochrony zdrowia (UODO, Ministerstwo Zdrowia, Centrum e-Zdrowia, NFZ). | ochrona danych szczególnej kategorii; ryzyko nieuprawnionego dostępu; brak pełnej identyfikowalności dostępu; bezpieczeństwo wymiany danych między placówkami; wykrywanie i obsługa incydentów; NFZ jako płatnik: wymóg sprawozdawczości, CeR i list oczekujących | Pośrednio: audyt, raporty, zgłoszenia incydentów |
 
-#### 1.1.1. Pacjenci
-
-**Rola w systemie**
-
-Główni użytkownicy platformy. Korzystają z portalu internetowego lub aplikacji mobilnej, aby zarządzać swoim procesem leczenia i uzyskiwać dostęp do usług medycznych.
-
-**Główne problemy pacjentów:**
-
-1. **Trudności z umawianiem wizyt**: konieczność telefonowania do przychodni, długie kolejki i ograniczona dostępność terminów.
-2. **Rozproszenie dokumentacji medycznej**: wyniki badań, historia leczenia i dokumentacja znajdują się w różnych placówkach.
-3. **Brak łatwego dostępu do wyników badań**: pacjenci muszą czekać na wyniki lub odbierać je osobiście.
-4. **Ograniczony dostęp do lekarzy**: konieczność osobistego przyjazdu do placówki nawet w przypadku konsultacji, które mogłyby odbyć się zdalnie.
-5. **Brak przejrzystej informacji o leczeniu**: trudności ze śledzeniem historii wizyt, zaleceń i kolejnych etapów leczenia.
-6. **Obawy o bezpieczeństwo danych**: ryzyko nieuprawnionego dostępu do prywatnych informacji medycznych.
-
-**Potrzeby pacjentów:**
-
-- Możliwość rezerwowania i odwoływania wizyt online.
-- Dostęp do własnej dokumentacji medycznej.
-- Szybkie otrzymywanie wyników badań laboratoryjnych.
-- Możliwość odbywania konsultacji lekarskich online.
-- Bezpieczne logowanie i ochrona danych osobowych.
-- Powiadomienia o wizytach, wynikach i zaleceniach lekarskich.
-
-#### 1.1.2. Lekarze i personel medyczny
-
-**Rola w systemie**
-
-Użytkownicy profesjonalni odpowiedzialni za diagnozowanie, leczenie pacjentów, prowadzenie dokumentacji medycznej oraz podejmowanie decyzji klinicznych. Do tej grupy należą lekarze oraz pielęgniarki i położne. Te ostatnie są najliczniejszą grupą użytkowników systemu, bo prowadzą dokumentację pielęgniarską, realizują zlecenia i pracują zmianowo przez całą dobę. Z panelu personelu medycznego korzystają obie grupy, z uprawnieniami zależnymi od roli (FR-IAM-02).
-
-**Główne problemy lekarzy:**
-
-1. **Rozproszona dokumentacja medyczna**: brak jednego miejsca, w którym można znaleźć pełną historię leczenia pacjenta.
-2. **Czasochłonne czynności administracyjne**: ręczne wprowadzanie danych, uzupełnianie dokumentacji i obsługa wielu systemów informatycznych.
-3. **Problemy z dostępem do wyników badań**: konieczność korzystania z różnych systemów laboratoryjnych i diagnostycznych.
-4. **Brak integracji między placówkami**: trudności w wymianie informacji o pacjentach pomiędzy szpitalami i przychodniami.
-5. **Ograniczona możliwość konsultacji zdalnych**: brak jednolitego narzędzia do telekonsultacji, które zapewnia poufność przekazywanych informacji.
-6. **Ryzyko błędów medycznych**: niekompletne informacje o pacjencie mogą utrudniać postawienie prawidłowej diagnozy.
-
-**Potrzeby lekarzy:**
-
-- Szybki i bezpieczny dostęp do historii choroby pacjenta.
-- Dostęp do wyników laboratoryjnych i badań obrazowych.
-- Zintegrowana elektroniczna dokumentacja medyczna (EDM).
-- Możliwość prowadzenia konsultacji online za pomocą narzędzia gwarantującego poufność przekazywanych danych.
-- Automatyzacja wybranych czynności administracyjnych.
-- Czytelny i intuicyjny panel lekarza.
-- Kontrola dostępu do danych zgodnie z uprawnieniami.
-
-#### 1.1.3. Administracja szpitali i przychodni
-
-**Rola w systemie**
-
-Osoby zarządzające placówkami, personelem, zasobami, harmonogramami, finansami i procesami operacyjnymi.
-
-**Główne problemy administracji:**
-
-1. **Brak centralnego zarządzania**: pięć szpitali i 20 przychodni może korzystać z różnych systemów, co utrudnia koordynację działalności.
-2. **Problemy z planowaniem zasobów**: trudności w zarządzaniu dostępnością lekarzy, gabinetów, sprzętu i terminów.
-3. **Niewystarczający dostęp do danych operacyjnych**: brak aktualnych informacji o liczbie pacjentów, obłożeniu placówek i wykorzystaniu zasobów.
-4. **Nieefektywne procesy administracyjne**: ręczne przetwarzanie danych i powielanie tych samych informacji w różnych systemach.
-5. **Trudności w analizie kosztów i wydajności**: brak jednolitych raportów dotyczących działalności poszczególnych placówek.
-6. **Wysokie koszty utrzymania infrastruktury IT**: konieczność utrzymywania i integrowania wielu niezależnych rozwiązań.
-
-**Potrzeby administracji:**
-
-- Centralny system zarządzania placówkami.
-- Zarządzanie harmonogramami personelu i dostępnością usług.
-- Panele analityczne i raporty operacyjne.
-- Monitorowanie obłożenia szpitali i przychodni.
-- Usprawnienie procesów administracyjnych i rozliczeniowych.
-- Możliwość porównywania efektywności poszczególnych placówek.
-- Skalowalna infrastruktura umożliwiająca rozwój systemu.
-
-#### 1.1.4. Organy regulacyjne i instytucje nadzorujące
-
-**Rola w systemie**
-
-Instytucje odpowiedzialne za nadzór nad przestrzeganiem przepisów dotyczących ochrony danych osobowych, bezpieczeństwa informacji i funkcjonowania systemu opieki zdrowotnej (m.in. UODO, Ministerstwo Zdrowia, Centrum e-Zdrowia, NFZ).
-
-**Główne problemy i wyzwania organów regulacyjnych:**
-
-1. **Ochrona danych osobowych**: dane medyczne należą do szczególnych kategorii danych osobowych i wymagają odpowiedniego poziomu ochrony.
-2. **Ryzyko nieuprawnionego dostępu**: konieczność zapobiegania dostępowi do dokumentacji medycznej przez osoby nieuprawnione.
-3. **Brak pełnej identyfikowalności operacji**: potrzeba sprawdzenia, kto, kiedy i w jakim celu uzyskał dostęp do danych.
-4. **Bezpieczeństwo wymiany danych**: konieczność zapewnienia poufności i integralności danych przesyłanych między szpitalami, przychodniami i laboratoriami.
-5. **Zarządzanie incydentami bezpieczeństwa**: konieczność wykrywania naruszeń, dokumentowania ich i odpowiedniego reagowania.
-
-**Potrzeby organów regulacyjnych:**
-
-- Mechanizmy uwierzytelniania i autoryzacji użytkowników.
-- Szyfrowanie danych podczas przesyłania i przechowywania.
-- Rejestrowanie operacji w dziennikach audytowych.
-- Możliwość kontroli dostępu do dokumentacji medycznej.
-- Zapewnienie integralności i poufności informacji.
-- Procedury reagowania na incydenty bezpieczeństwa.
+Poza interesariuszami w wymaganiach występują aktorzy systemowi: laboratoria (LIS), pracownie diagnostyki obrazowej (PACS), szpitalne systemy HIS, krajowa platforma e-zdrowia (P1), NFZ oraz placówki medyczne spoza sieci.
 
 ### 1.2. Wymagania funkcjonalne (FR)
 
