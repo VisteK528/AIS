@@ -66,17 +66,7 @@ Poza interesariuszami w wymaganiach występują aktorzy systemowi: laboratoria (
 
 ### 1.2. Wymagania funkcjonalne (FR)
 
-Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano siedem obszarów wymagań funkcjonalnych:
-
-| Obszar                               | Prefiks | Liczba wymagań |
-| ------------------------------------ | ------- | -------------- |
-| Wizyty i teleporady                  | FR-WIZ  | 15             |
-| Dokumentacja medyczna                | FR-DOK  | 9              |
-| Zlecenia i wyniki                    | FR-ZLE  | 7              |
-| Integracje zewnętrzne                | FR-INT  | 7              |
-| Rozliczenia                          | FR-ROZ  | 6              |
-| Analityka i raportowanie             | FR-ANA  | 6              |
-| Tożsamość, uprawnienia, zgody, audyt | FR-IAM  | 6              |
+Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano siedem obszarów wymagań funkcjonalnych.
 
 #### 1.2.1. Wizyty i teleporady (FR-WIZ)
 
@@ -157,19 +147,7 @@ Na podstawie potrzeb interesariuszy oraz głównych celów systemu zdefiniowano 
 
 ### 1.3. Wymagania niefunkcjonalne (NFR)
 
-Na podstawie głównych celów systemu zdefiniowano dziewięć obszarów wymagań niefunkcjonalnych:
-
-| Obszar                               | Prefiks |
-| ------------------------------------ | ------- |
-| Dostępność                           | NFR-DOS |
-| Wydajność i opóźnienia               | NFR-WYD |
-| Skalowalność                         | NFR-SKA |
-| Niezawodność i odtwarzanie po awarii | NFR-NIE |
-| Bezpieczeństwo                       | NFR-BEZ |
-| Zgodność z przepisami                | NFR-ZGO |
-| Interoperacyjność                    | NFR-IOP |
-| Monitorowanie i utrzymanie           | NFR-MON |
-| Użyteczność                          | NFR-UZY |
+Na podstawie głównych celów systemu zdefiniowano dziewięć obszarów wymagań niefunkcjonalnych.
 
 Ponadto, wymagania dotyczące dostępności i odtwarzania po awarii określono dla trzech klas usług:
 
