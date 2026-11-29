@@ -1,10 +1,11 @@
 # Projekt System opieki zdrowotnej (SOZ) <!-- omit in toc -->
 
-Autorzy
-> Piotr Patek
-> Jan Potaszyński
-> Nazar Mazylo
-> Tadeusz Chmielik
+Autorzy:
+
+- Piotr Patek
+- Jan Potaszyński
+- Nazar Mazylo
+- Tadeusz Chmielik
 
 ## Spis treści <!-- omit in toc -->
 - [1. Analiza wymagań systemu SOZ](#1-analiza-wymagań-systemu-soz)
@@ -45,8 +46,8 @@ Autorzy
     - [Obsługa kliniczna](#obsługa-kliniczna)
   - [2.4. Diagram komponentów](#24-diagram-komponentów)
   - [2.5. Diagram wdrożenia](#25-diagram-wdrożenia)
-    - [Chmura](#chmura)
     - [Placówka](#placówka)
+    - [Chmura](#chmura)
   - [2.6. Model danych](#26-model-danych)
 
 ---
@@ -435,22 +436,6 @@ Do szczegółowego opisu wybrano usługę **Wizyty**:
 
 System jest wdrożony w chmurze publicznej na terenie EOG (NFR-ZGO-04). Lokalnie w placówkach pozostają systemy szpitalne, węzeł awaryjny i stanowiska personelu, więc całe rozwiązanie ma charakter hybrydowy. Wdrożenie przedstawiono w dwóch widokach: chmura oraz placówka.
 
-#### Chmura
-
-![Diagram wdrożenia - chmura](objects/04a-wdrozenie-chmura.svg)
-
-- Urządzenia użytkowników: przeglądarka pobiera portal i panele z hostingu aplikacji webowych (sieć CDN), a przeglądarka i aplikacja mobilna wywołują API przez równoważenie obciążenia.
-- Region podstawowy ma dwie strefy dostępności (A i B). Każda strefa zawiera pełny zestaw usług w klastrze kontenerów z autoskalowaniem (NFR-SKA-03), w tym 6 instancji API (1.4.7), więc awaria jednej strefy nie przerywa pracy (NFR-NIE-01). Nowe wersje są wdrażane bez przestojów (NFR-DOS-05).
-- Dane: baza relacyjna ma 1 węzeł główny i 2 repliki rozłożone na strefy A i B. Magazyn obiektów ma warstwy gorącą i zimną (1.4.5). Hurtownia analityczna jest oddzielona od baz operacyjnych. Dziennik audytu jest w magazynie z blokadą modyfikacji.
-- Monitorowanie i logi zbierają metryki, ślady i logi ze wszystkich usług (NFR-MON-01..04).
-- Region zapasowy zawiera repliki bazy i magazynu obiektów, codzienne, szyfrowane i niemodyfikowalne kopie zapasowe (NFR-NIE-04) oraz klaster w gotowości. Po awarii regionu ruch jest przełączany do regionu zapasowego.
-
-| Klasa usług | Mechanizm przy awarii                         |
-| ----------- | --------------------------------------------- |
-| K1          | ciągła replikacja danych, klaster w gotowości |
-| K2          | ciągła replikacja danych, klaster w gotowości |
-| K3          | odtworzenie z codziennej kopii zapasowej      |
-
 #### Placówka
 
 ![Diagram wdrożenia - placówka](objects/04b-wdrozenie-placowka.svg)
@@ -458,6 +443,10 @@ System jest wdrożony w chmurze publicznej na terenie EOG (NFR-ZGO-04). Lokalnie
 Każda z 25 placówek (5 szpitali i 20 przychodni) łączy się z chmurą szyfrowanym tunelem VPN, a szpitale mają dwa łącza od różnych operatorów. Personel pracuje na stanowiskach z przeglądarką, w której działają panel lekarza i panel administracji. Systemy szpitalne (HIS, PACS i LIS szpitala) przesyłają dane do usługi integracji, która wymienia też zlecenia i wyniki z laboratoriami zewnętrznymi. Węzeł awaryjny w placówce otrzymuje z usługi Wizyty plan dnia, dzięki czemu przy utracie łączności personel ma dostęp do listy wizyt i podstawowych danych pacjentów na bieżący dzień (NFR-DOS-06).
 
 Relacje między placówką a chmurą są logiczne, fizycznie cały ruch przechodzi szyfrowanym tunelem VPN między routerem placówki a bramą VPN.
+
+#### Chmura
+
+![Diagram wdrożenia - chmura](objects/04a-wdrozenie-chmura.svg)
 
 ### 2.6. Model danych
 

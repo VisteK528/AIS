@@ -2,6 +2,8 @@
 --  * first "# ..." heading becomes the document title
 --  * hand-written "Spis treści" section is dropped (pandoc generates the TOC)
 --  * "<!-- omit in toc -->" comments and "---" rules are removed
+--  * "Autorzy:" paragraph followed by a bullet list becomes the author line
+--    ("Autorzy: A, B, C") shown in the title block
 
 local function strip_comments(inlines)
   local out = pandoc.List()
@@ -22,7 +24,26 @@ function Pandoc(doc)
   local skip_level = nil
   local have_title = doc.meta.title ~= nil
 
-  for _, b in ipairs(doc.blocks) do
+  local skip_next = false
+
+  for i, b in ipairs(doc.blocks) do
+    if skip_next then
+      skip_next = false
+      goto continue
+    end
+    if b.t == "Para" and pandoc.utils.stringify(b.content):match("^Autorzy:?$") then
+      local list = doc.blocks[i + 1]
+      if list and list.t == "BulletList" then
+        local names = {}
+        for _, item in ipairs(list.content) do
+          table.insert(names, pandoc.utils.stringify(item))
+        end
+        doc.meta.author = pandoc.MetaInlines(
+          pandoc.Inlines("Autorzy: " .. table.concat(names, ", ")))
+        skip_next = true
+        goto continue
+      end
+    end
     if b.t == "Header" then
       b.content = strip_comments(b.content)
       if skip_level and b.level <= skip_level then
